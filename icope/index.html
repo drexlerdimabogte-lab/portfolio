@@ -26,14 +26,14 @@
 #stats .cell{grid-template-columns:100%}#stats .label{pointer-events:none}#stats .vinyl{pointer-events:none}#template{max-width:100%;margin-bottom:8px}#adjust button{display:inline-flex;margin:6px 5px 6px 0}summary{cursor:pointer;color:#08794c;font-weight:700}#paper{margin-bottom:12px}@media(prefers-reduced-motion:reduce){#stats *{transition:none!important}}#design{background:#e0ffd7;color:#06482b;box-shadow:none}.designbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.designbox label{cursor:pointer;font-weight:600;padding:13px 18px}.designbox input{position:absolute;opacity:0;width:1px;height:1px}.designbox:focus-within label{outline:2px solid #a1cc65}#hint,#notice{line-height:1.45;color:#39584c}#paper canvas{box-shadow:0 2px 15px #16391f22}#adjust details{padding:12px 0}.intro{padding-right:12px}@media(max-width:720px){#design{display:flex;margin:10px 0 0}} .mapping{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}.mapping label{min-width:0}.mapping select{display:block;width:100%;margin-top:4px}#source,#blank{margin-bottom:12px;max-width:100%}#problem,#warn,#result{color:#992d24}#sheets select{max-width:100%}#import{background:#d9ff87;color:#12472b}#design,#import,#export{margin:6px 6px 0 0}.intro{background:linear-gradient(90deg,#005536 0%,#006545b0 55%,transparent 74%)}#design{display:inline-flex}#rows{max-height:680px}.intro button{margin-top:6px}#paper{margin-top:10px}@media(max-width:850px){.intro{max-width:76%}.intro button{margin:4px 2px!important}} .found{color:#075939;background:#e4fae7;padding:12px;border-radius:9px}#mapper summary{font-weight:bold;padding:10px 0}#ws{max-width:100%}#previewRows table td{max-width:320px;white-space:normal}#previewRows table th{position:sticky;top:0}#source{width:100%}.trainees{white-space:normal;table-layout:fixed}.trainees td,.trainees th{padding:14px 9px;overflow-wrap:anywhere}.trainees th:first-child,.trainees td:first-child{padding-left:17px}.trainees th:first-child{width:23%}.trainees th:nth-child(2){width:16%}.trainees th:nth-child(4){width:11%}.trainees th:last-child{width:282px}.trainees .person{max-width:100%;padding:0;text-align:left}.trainees .person span{flex:none}.trainees .person div{min-width:0}.rowTools div{display:flex;gap:5px;flex-wrap:wrap}.rowTools button{border:1px solid #cfe4d5;padding:9px 10px;font-size:12px;border-radius:8px;color:#096143;gap:4px}.rowTools [data-download]{background:#086847;color:white;border-color:#086847}.rowTools svg{width:15px;height:15px}.rowTools sub{color:#88621a}.checkWarn,.checkOk{padding:12px 15px;border-radius:10px;margin:0 0 12px;background:#e9faef;color:#144732}.checkWarn{background:#fff5dc;color:#77500d}.checkWarn p{margin:5px 0 0}#checks+.actions{justify-content:flex-start;margin-bottom:15px}.designbox{gap:6px}.designbox button,.designbox label{font-size:12px;padding:8px 10px}#rows{container-type:inline-size}
 @container (max-width:1010px){.trainees,.trainees tbody{display:block}.trainees thead{display:none}.trainees tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:9px 18px;border-top:1px solid #dfeee3;padding:16px 20px;align-items:center}.trainees td,.trainees td:first-child{display:block;border:none;padding:0}.trainees .who{grid-column:1;grid-row:1}.certCell{grid-column:2;grid-row:1}.schedule{grid-column:1;grid-row:2}.payCell{grid-column:2;grid-row:2}.payCell:before{content:'Payment ';color:#5e7469;font-size:12px}.rowTools{grid-column:3;grid-row:1/3}.rowTools div{justify-content:flex-start}}
 @container (max-width:705px){.trainees tr{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;padding:15px}.rowTools{grid-column:1/-1;grid-row:3}.rowTools button{flex:1;padding:10px 5px}.rowTools button[data-download]{flex:1.9}.trainees .person span{display:none}.payCell:before{display:block;margin-bottom:3px}}
-</style>
+#syncLink{margin-top:8px;background:#efffbd;color:#12452c}#syncLink[hidden]{display:none}#conn{display:block;max-width:540px}#syncError{color:#ad2727}</style>
 <header><div class="wrap bar"><strong><i data-i="book"></i>ICOPE</strong><nav><button class="active" data-tab="0">Registry</button><button data-tab="1">Batches</button><button data-tab="2">Certificates</button></nav><button id="mode">Unlock</button><b class="avatar">IC</b></div></header>
 <main class="wrap">
-<section class="hero"><div class="art"><div class="disc"><div>ICOPE</div></div><div class="slot"></div></div><div class="intro"><small id="label">TRAINING MANAGEMENT</small><h1>Training registry</h1><p>Records stay in this browser. Export a backup before clearing data.</p><button id="add"><i data-i="plus"></i>New enrollment</button><button id="export"><i data-i="down"></i>Export CSV</button><button id="import">Import files</button><button id="design">Certificate design</button></div></section>
+<section class="hero"><div class="art"><div class="disc"><div>ICOPE</div></div><div class="slot"></div></div><div class="intro"><small id="label">TRAINING MANAGEMENT</small><h1>Training registry</h1><p><span id="conn">Local records · Open your private link to sync devices.</span></p><button id="add"><i data-i="plus"></i>New enrollment</button><button id="export"><i data-i="down"></i>Export CSV</button><button id="import">Import files</button><button id="design">Certificate design</button><button id="syncLink" hidden>Copy private link</button></div></section>
 <div id="stats" aria-label="Enrollment summaries"></div><section class="panel"><div class="tools"><h2>Enrollment records</h2><span id="count"></span><button id="refresh" title="Refresh records" aria-label="Refresh records"><i data-i="refresh"></i></button></div>
 <div class="filters"><label class="search"><i data-i="search"></i><input id="query" placeholder="Search name, contact, batch or certificate no." aria-label="Search records"></label><select id="year" aria-label="Year"></select><select id="batch" aria-label="Batch"></select><button id="more"><i data-i="filter"></i>Filters</button></div>
 <div class="filters" id="extra" hidden><input type="date" id="date" aria-label="Training on date"><select id="pay" aria-label="Payment"><option value="">All payments</option><option>Paid</option><option>Partial</option><option>Unpaid</option><option>Unknown</option></select><select id="cert" aria-label="Certificate status"><option value="">All certificates</option><option>Pending</option><option>Issued</option><option>Revoked</option><option>Unknown</option></select><button id="clear">Clear all</button></div>
-<div id="rows"></div></section><footer>ICOPE Incorporated &nbsp; / &nbsp; Encrypted local records · This browser only</footer></main>
+<div id="rows"></div></section><footer>ICOPE Incorporated &nbsp; / &nbsp; Encrypted registry · Check your connection status before editing</footer></main>
 <dialog><div class="tools"><h2 id="title"></h2><button id="close" aria-label="Close">✕</button></div><div id="body"></div></dialog><script>/*!
 
 JSZip v3.10.1 - A JavaScript class for generating and reading zip files
@@ -164,6 +164,88 @@ function options(){
  el(k).innerHTML='<option value="">'+title+'</option>'+a.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')
  if(a.includes(prev))el(k).value=prev
  }}
+const cloudId=location.hash.slice(1).match(/^registry=([a-f0-9-]{36})$/)?.[1]||localStorage.getItem('icope.cloud.link')||''
+let cloud=false,proof='',latest=0,cloudStart=false,watching=false
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=16384)s+=String.fromCharCode(...u.subarray(i,i+16384));return btoa(s)}
+const un64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0))
+async function api(op,args={}){
+ let res
+ try{res=await fetch('https://wrrzqiawgccyfmtkvzbg.supabase.co/rest/v1/rpc/icope_registry_v1',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_0tLHYloB8m5gRvAMJvYzwg_TsE9bses'},body:JSON.stringify({space_id:cloudId,op,...args}),signal:AbortSignal.timeout(30000),referrerPolicy:'no-referrer'})}catch{throw Error('Cloud connection lost. Check internet and retry.')}
+ if(!res.ok){const msg=(await res.json().catch(()=>({}))).message||''
+ throw Error(msg.includes('Access denied')?'Wrong registry password.':msg.includes('conflict')?'Another device saved changes or the file is too large. Reload before editing.':'Cloud unavailable. Check the private link and retry.')}
+ return res.json()
+}
+async function authenticate(pass,s){
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits'])
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode('icope-sync-v1:'+cloudId+':'+b64(s)),iterations:600000,hash:'SHA-256'},material,256)
+ return Array.from(new Uint8Array(bits),v=>v.toString(16).padStart(2,'0')).join('')
+}
+function rememberCloud(){try{localStorage.setItem('icope.cloud.link',cloudId)}catch{}}
+async function cloudWrite(bytes,iv,expected){
+ const result=await api('write',{token:proof,expected,kdf_salt:b64(salt),cipher:b64(iv)+b64(new Uint8Array(bytes))})
+ if(result.version!==expected+1)throw Error('Save not confirmed. Reload and check your data.')
+ return result.version
+}
+async function cloudRead(){
+ const r=await api('read',{token:proof})
+ return {iv:un64(r.cipher.slice(0,16)),bytes:un64(r.cipher.slice(16)),revision:r.version}
+}
+async function useRecord(record,k){
+ const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv},k,record.bytes)))
+ let img=null
+ if(d.templateData){img=new Image();img.src=d.templateData;await img.decode()}
+ if(!Array.isArray(d.rows))throw Error('Invalid data')
+ data=d.rows;revision=record.revision;templateData=d.templateData||'';Object.assign(positions,d.positions);background=img
+}
+function cloudStatus(s){el('conn').textContent=s}
+async function syncNow(){
+ if(!cloud||!key||watching||busy||dialog.open)return
+ watching=true
+ try{
+ const m=await api('meta')
+ if(m.version>revision){
+ if(dialog.open){cloudStatus('New records available · Close the editor to sync');return}
+ const r=await cloudRead()
+ if(busy||dialog.open||r.revision<=revision)return
+ await useRecord(r,key);options();render()
+ }
+ cloudStatus('Cloud connected · '+data.length+' records')
+ }catch(e){cloudStatus(e.message)}finally{watching=false}
+}
+setInterval(()=>{if(!document.hidden)syncNow()},20000)
+window.addEventListener('focus',syncNow)
+async function beginSync(){
+ if(!key||!cloudStart||busy||!data.length)return
+ busy=true
+ try{
+ const record=await dbRequest()
+ if(!record||record.revision!==revision)throw Error('Local data changed. Reload first.')
+ latest=await cloudWrite(record.bytes,record.iv,0)
+ const r=await cloudRead()
+ await useRecord(r,key)
+ cloud=true;cloudStart=false;rememberCloud();dialog.close();options();render();cloudStatus('Cloud connected · '+data.length+' records')
+ }catch(e){cloudStatus(e.message);if(el('syncError'))el('syncError').textContent=e.message}
+ finally{busy=false}
+}
+function offerSync(){
+ if(!data.length){openPanel('No records on this device','<p>Start sync on the original computer with the existing records. Then open the private link again here.</p>');return}
+ openPanel('Connect this registry','<p>Start sharing the <b>'+data.length+' records</b> and saved certificate design from this browser. Your local copy stays as a backup.</p><p>Use the same private link and registry password on other devices. Everyone with both can edit records.</p><button class="primary" id="enableCloud">Sync '+data.length+' records</button><p id="syncError"></p>')
+ el('enableCloud').onclick=beginSync
+}
+async function connect(fn){
+ if(loading||error)return
+ if(key){if(cloudStart)offerSync();else fn();return}
+ if(cloudId){
+ try{
+ const m=await api('meta')
+ if(m.version){gate({remote:true,salt:un64(m.salt)},fn);return}
+ const local=await dbRequest()
+ if(!local){cloudStatus('Waiting for first sync. Open this link on the device with your records first.');return}
+ cloudStart=true;gate(local,offerSync)
+ }catch(e){cloudStatus(e.message)}
+ }else gate(await dbRequest(),fn)
+}
+
 let key=null,salt=null,revision=0,db,locked=true,templateData=''
 const rnd=n=>crypto.getRandomValues(new Uint8Array(n))
 function dbRequest(write){
@@ -179,14 +261,17 @@ async function derive(pass,s){
 }
 async function persist(rows){
  if(!key||locked)throw Error('Unlock the registry first.')
+ if(cloud&&watching)throw Error('Checking for updates. Please save again in a moment.')
  const iv=rnd(12),next=revision+1
  const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify({rows,templateData,positions})))
+ if(cloud){revision=await cloudWrite(bytes,iv,next-1);cloudStatus('Saved to cloud · '+rows.length+' records');return}
+ if(cloudStart)throw Error('Complete the first cloud sync before editing.')
  await dbRequest({iv,bytes,salt,revision:next});revision=next
 }
 function gate(record,after){
  if(key)return after()
  const exists=!!record
- openPanel(exists?'Unlock registry':'Protect local records','<form id="unlock"><p class="wide">'+(exists?'Enter the password for this browser.':'Create a password for this browser. Keep it safe. There is no password recovery. Your files and records stay on this device. Export a separate backup before clearing browser data.')+'</p><label class="wide">Password<input type="password" required minlength="10" id="secret" autocomplete="'+(exists?'current':'new')+'-password"></label>'+(exists?'':'<label class="wide">Confirm password · 10+ characters<input type="password" id="repeat" required autocomplete="new-password"></label>')+'<div class="wide" id="warn"></div><button class="primary">'+(exists?'Unlock':'Create & continue')+'</button></form>')
+ openPanel(record?.remote?'Unlock shared registry':exists?'Unlock registry':'Protect local records','<form id="unlock"><p class="wide">'+(record?.remote?'Use the registry password set on the original computer.':cloudStart?'Enter your existing local password to connect the records on this device.':exists?'Enter the password for this browser.':'Create a password for this browser. Keep it safe. There is no password recovery. Your files and records stay on this device. Export a separate backup before clearing browser data.')+'</p><label class="wide">Password<input type="password" required minlength="10" id="secret" autocomplete="'+(exists?'current':'new')+'-password"></label>'+(exists?'':'<label class="wide">Confirm password · 10+ characters<input type="password" id="repeat" required autocomplete="new-password"></label>')+'<div class="wide" id="warn"></div><button class="primary">'+(exists?'Unlock':'Create & continue')+'</button></form>')
  el('unlock').onsubmit=async e=>{
  e.preventDefault();const warn=el('warn')
  if(!exists&&val('secret')!==val('repeat')){warn.textContent='Passwords do not match.';return}
@@ -195,27 +280,34 @@ function gate(record,after){
  salt=record?.salt||rnd(16)
  let k=await derive(val('secret'),salt)
  if(exists){
- const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv},k,record.bytes)))
- data=d.rows;revision=record.revision;templateData=d.templateData||'';Object.assign(positions,d.positions)
- if(templateData){let img=new Image();img.src=templateData;await img.decode();background=img}
+ if(cloudId)proof=await authenticate(val('secret'),salt)
+ const current=record.remote?await cloudRead():record
+ if(!warn.isConnected)return
+ await useRecord(current,k)
+ if(record.remote){cloud=true;cloudStart=false;rememberCloud();cloudStatus('Cloud connected · '+data.length+' records')}
  }
  if(!warn.isConnected)return
  key=k;locked=false;if(!exists)await persist([])
  el('unlock').reset();dialog.close();el('body').replaceChildren();options();render();after()
- }catch(err){key=null;locked=true;warn.textContent=exists?'Incorrect password or unreadable local data.':'Unable to create storage. '+err.message}
+ }catch(err){key=null;locked=true;warn.textContent=record?.remote?err.message:exists?'Incorrect password or unreadable local data.':'Unable to create storage. '+err.message}
  }
 }
 async function load(){
  try{
  db=await new Promise((yes,no)=>{let r=indexedDB.open('icope-registry-v4',1);r.onupgradeneeded=()=>r.result.createObjectStore('private');r.onsuccess=()=>yes(r.result);r.onerror=()=>no(r.error)})
  let saved=await dbRequest();loading=false;options();render()
- if(saved)gate(saved,()=>{})
+ if(cloudId){cloudStatus('Shared registry · Unlock to connect');await connect(()=>{})}else if(saved)gate(saved,()=>{})
  }catch{loading=false;error='Local storage unavailable. Open in a regular Chrome or Edge window.';render()}
 }
-async function access(fn){if(loading||error)return;if(key)return fn();gate(await dbRequest(),fn)}
+async function access(fn){return connect(fn)}
+el('syncLink').onclick=async()=>{
+ if(!cloud)return connect(offerSync)
+ const link=location.origin+location.pathname+'?v=cloud1#registry='+cloudId
+ try{await navigator.clipboard.writeText(link);cloudStatus('Private link copied · Send the password separately.')}catch{openPanel('Private link','<input style="width:100%" readonly id="copyLink"><p>Send the password separately.</p>');el('copyLink').value=link;el('copyLink').select()}
+}
 el('mode').onclick=()=>key?location.reload():access(()=>{})
 el('import').onclick=()=>access(importPanel)
-el('refresh').onclick=()=>location.reload()
+el('refresh').onclick=()=>cloud?syncNow():location.reload()
 
 function csvRows(s){
  s=s.replace(/^\uFEFF/,'')
@@ -428,7 +520,7 @@ function traineeRow(r,i){
 function reset(){keys.forEach(k=>el(k).value='');render()}
 function navigate(n){tab=n;reset()}
 function render(){
- el('mode').textContent=key?'Lock':'Unlock';el('label').textContent='ICOPE  /  LOCAL REGISTRY'
+ el('mode').textContent=key?'Lock':'Unlock';el('label').textContent=cloud?'ICOPE  /  SHARED REGISTRY':cloudId?'ICOPE  /  CLOUD ACCESS':'ICOPE  /  LOCAL REGISTRY';el('syncLink').hidden=!cloud&&!(key&&cloudStart);el('syncLink').textContent=cloud?'Copy private link':'Start sync'
  el('add').disabled=loading||!!error
  all('[data-tab]').forEach((b,i)=>b.classList.toggle('active',i===tab))
  $('.panel h2').textContent=['Enrollment records','Training batches','Certificate records'][tab]
@@ -452,7 +544,7 @@ el('pay').add(new Option('Outstanding','Outstanding'))
 all('[data-tab]').forEach((b,i)=>b.onclick=()=>navigate(i))
 keys.forEach(k=>el(k).oninput=render)
 el('more').onclick=()=>el('extra').hidden=!el('extra').hidden
-el('clear').onclick=reset;el('refresh').onclick=()=>location.reload()
+el('clear').onclick=reset;el('refresh').onclick=()=>cloud?syncNow():location.reload()
 
 el('close').onclick=()=>dialog.close()
 el('add').onclick=()=>access(()=>edit(base))
@@ -470,7 +562,7 @@ function edit(r){
  let req=k==='name'
  return (i===0?'<h3>Trainee details</h3>':i===3?'<h3>Training & payment</h3>':i===18?'<h3>Training, manuals & delivery</h3>':i===11?'<h3>Certificate details</h3>':'')+'<label class="'+(['course','name','notes'].includes(k)?'wide':'')+'">'+titles[i]+(req?' *':'')+(choices[k]?'<select name="'+k+'">'+choices[k].map(v=>'<option '+(v===r[k]?'selected':'')+'>'+v+'</option>').join('')+'</select>':'<input maxlength="240" type="'+type+'" min="1" name="'+k+'" value="'+esc(r[k])+'" '+(req?'required':'')+'>')+'</label>'
  }).join('')
- openPanel((r.id?'Edit enrollment':'New enrollment'),'<form autocomplete="off"><div class="wide">Saved in this browser only. Verify all certificate details.'+(r.id&&missing(r).length?'<p class="checkWarn">Check details: '+esc(missing(r).join(', '))+'</p>':'')+'</div>'+fields+'<div class="wide" id="msg"></div><div class="actions"><button type="button" id="draft">Preview draft</button><button class="primary">Save record</button></div></form>')
+ openPanel((r.id?'Edit enrollment':'New enrollment'),'<form autocomplete="off"><div class="wide">'+(cloud?'Shared cloud records.':'Saved in this browser only.')+' Verify all certificate details.'+(r.id&&missing(r).length?'<p class="checkWarn">Check details: '+esc(missing(r).join(', '))+'</p>':'')+'</div>'+fields+'<div class="wide" id="msg"></div><div class="actions"><button type="button" id="draft">Preview draft</button><button class="primary">Save record</button></div></form>')
  let f=$('form'),get=()=>({...r,...Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,x.trim()]))})
  el('draft').onclick=()=>{if(f.reportValidity())preview(get(),true)}
  f.onsubmit=async e=>{
@@ -570,7 +662,7 @@ function preview(r,draft=false){
  paint();adjust()
  hint.textContent=background?'Imported design · Check the name, number, dates and all remaining text before sharing. Click Save design to reuse it.':'Default design · Select your original ICOPE certificate PDF to use its artwork. You can also use a blank PNG or JPG.'
  }
- el('saveDesign').onclick=async()=>{try{if(background){let b=document.createElement('canvas');b.width=background.width;b.height=background.height;b.getContext('2d').drawImage(background,0,0);templateData=b.toDataURL('image/jpeg',.98)}else templateData='';await persist(data);hint.textContent='Design saved on this browser.'}catch(e){hint.textContent=e.message}};el('remove').onclick=()=>{background=null;templateData='';Object.assign(positions,structuredClone(defaults));refresh()}
+ el('saveDesign').onclick=async()=>{try{if(background){let b=document.createElement('canvas');b.width=background.width;b.height=background.height;b.getContext('2d').drawImage(background,0,0);templateData=b.toDataURL('image/jpeg',.98)}else templateData='';await persist(data);hint.textContent=cloud?'Design saved to shared registry.':'Design saved on this browser.'}catch(e){hint.textContent=e.message}};el('remove').onclick=()=>{background=null;templateData='';Object.assign(positions,structuredClone(defaults));refresh()}
  el('template').onchange=async e=>{
  const f=e.target.files[0];if(!f)return
  e.target.value='';hint.textContent='Reading the first page…'
