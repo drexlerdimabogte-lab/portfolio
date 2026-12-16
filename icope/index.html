@@ -1,0 +1,222 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Demo · ICOPE • Training Registry</title><style>*{box-sizing:border-box}body{margin:0;background:#f2faf4;color:#15392c;font:14px "Segoe UI",Arial,sans-serif}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #d6e7dc;border-radius:9px;padding:11px 15px;min-width:0}button,strong,.bar,nav,.tools,.filters,.search,i,.person,.actions{display:flex;align-items:center;gap:9px}button{cursor:pointer;font-weight:600;justify-content:center;transition:.2s}button:hover{background:#e7f9e8;color:#04643f;transform:translateY(-1px)}button:disabled{opacity:.65;cursor:default}svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.wrap{width:min(1180px,92%);margin:auto}header{background:white;border-bottom:1px solid #deeee1}.bar{height:76px;gap:20px}strong{font-size:25px;letter-spacing:-1px;color:#07543d}strong i,.primary{background:#08794c;color:white;border-radius:10px;padding:10px}strong svg{width:23px;height:23px}nav{margin:0 auto 0 4%;height:100%}nav button{border:none;background:none;color:#536f62;height:100%;border-radius:0;border-bottom:3px solid transparent}nav .active{color:#08794c;border-color:currentColor}.avatar,.person span{display:grid;place-items:center;border-radius:50%;background:#e4f7de;color:#086138;width:38px;height:38px;font-size:13px}.hero{margin:28px 0 20px;border-radius:21px;background:radial-gradient(ellipse at 75% 120%,#86d94a,transparent 58%),linear-gradient(112deg,#006047,#137933 56%,#76bf30);color:white;position:relative;overflow:hidden;isolation:isolate}.intro{padding:34px 40px}.intro small{letter-spacing:2px;font-weight:700;color:#d9ffac;font-size:11px}h1{font-size:clamp(32px,4vw,46px);letter-spacing:-1.7px;margin:10px 0 5px}.intro p{color:#ecffed;font-size:16px;margin:0 0 26px}.intro button{display:inline-flex;color:#075434;border:none;padding:13px 18px}.intro button+button{background:#ffffff12;color:white;box-shadow:inset 0 0 0 1px #ffffff59;margin-left:10px}.art{position:absolute;inset:0 0 0 50%;z-index:-1;background:repeating-radial-gradient(circle at 60% 70%,transparent 0 24px,#e9ffbc3d 25px,transparent 26px 31px);mask-image:linear-gradient(90deg,transparent,#000 23%)}.disc{width:296px;height:296px;border-radius:50%;position:absolute;left:60%;bottom:-91px;translate:-50%;background:repeating-radial-gradient(transparent 0 2px,#fff3 3px,transparent 4px),conic-gradient(#27ab74,#b9f8c9,#fff3ab,#fcfff0,#9cde79,#158657,#94ffce,#e3ffbb,#fff8aa,#68cb77,#deffe9,#27ab74);box-shadow:0 0 24px #adff9a99,inset 0 0 0 4px #ffffffa8,inset 0 0 0 8px #14724066;animation:rise 1.35s ease-out,spin 26s linear infinite;display:grid;place-items:center}.disc div{border-radius:50%;background:#006042;color:white;border:4px solid #d5ffbe;width:36%;height:36%;display:grid;place-items:center;font-weight:800;letter-spacing:2px;box-shadow:0 0 0 9px #fff6}.slot{position:absolute;left:60%;translate:-50%;bottom:0;height:45px;width:390px;background:linear-gradient(#003520,#167742 22%,#0d7938);box-shadow:0 -2px 3px white,0 -6px 18px #cdff79;border-radius:8px 8px 0 0}@keyframes rise{from{bottom:-320px}}@keyframes spin{to{rotate:360deg}}#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}#stats button,.panel{border:1px solid #dcefe1;box-shadow:0 3px 8px #133e2105;background:white;border-radius:15px}#stats button{justify-content:start;text-align:left;padding:23px 20px;gap:15px;font-size:13px;color:#526d60}#stats b{display:block;font-size:29px;color:#123a27;margin-top:3px}#stats i,center svg{padding:13px;border-radius:14px;color:#087857;background:#e1f8ef}#stats svg{width:23px;height:23px}#stats button:nth-child(2) i,.Issued,.Paid{background:#e8f9d8;color:#36720a}#stats button:nth-child(3) i,.Pending,.Partial{background:#fff3df;color:#a55d00}#stats button:last-child i{background:#fdefe8;color:#b54822}.tools{padding:22px 24px 16px}h2{margin:0;font-size:20px;letter-spacing:-.5px}.tools button{margin-left:auto;border:none;padding:6px;color:#486554}#count{color:#086237;background:#e5f8df;border-radius:16px;padding:4px 9px;font-weight:600}.filters{padding:0 24px 18px;flex-wrap:wrap;gap:12px}.filters select{min-width:135px}.search{flex:1;min-width:240px;border:1px solid #d6e7dc;border-radius:9px;padding-left:13px;color:#577465}.search input{border:0;flex:1;padding-left:0;color:#15392c}#rows{overflow:auto}center{padding:40px 10px 54px;color:#577061;border-top:1px solid #e7f3ea}center svg{height:55px;width:55px}h3{color:#163c29}center button,.person,td button{border:none;color:#066d44;padding:5px}center button{display:inline}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th{padding:15px 20px;border-top:1px solid #e3efe5;font-size:13px}th{background:#f6fcf6;color:#516d5b}.course{white-space:normal}.person{text-align:left;color:#153c2c}sub{display:block;font-size:12px;color:#577362;margin-top:5px;font-weight:400}.pill{display:inline-block;font-weight:600;border-radius:20px;padding:5px 10px;font-size:12px}.Revoked,.Unpaid,#msg{color:#b62f46;background:#fff0f1}footer{text-align:center;padding:25px;color:#587463;font-size:12px}dialog{width:min(720px,95%);border:none;padding:0;border-radius:18px;color:inherit;max-height:92dvh}dialog::backdrop{background:#072f1b88;backdrop-filter:blur(5px)}dialog .tools{position:sticky;top:0;background:white;border-bottom:1px solid #eee}#body{padding:20px 24px}form{display:grid;grid-template-columns:1fr 1fr;gap:14px}form h3,.wide,.actions{grid-column:1/-1;margin:5px 0}form label{min-width:0;font-weight:600;font-size:13px}form input,form select{display:block;width:100%;margin-top:5px;font-weight:400}.actions{justify-content:end;flex-wrap:wrap}canvas{width:100%}[hidden]{display:none!important}@media(max-width:900px){#stats{grid-template-columns:1fr 1fr}.art{left:60%;opacity:.65}.intro{background:linear-gradient(90deg,#046441 42%,transparent)}}@media(max-width:700px){.bar{height:auto;flex-wrap:wrap;gap:8px;padding-top:12px}nav{order:4;width:100%;justify-content:space-between;margin:0;gap:0}nav button{padding:13px 8px}#mode{margin-left:auto}.intro{padding:25px 18px}.intro p{max-width:65%;font-size:14px}.intro button{padding:11px;font-size:13px}.art{left:55%;opacity:.42}.disc{width:210px;height:210px;bottom:-20px}.slot{display:none}#stats{gap:8px}#stats button{padding:12px 8px;gap:7px;font-size:11px}#stats b{font-size:22px}#stats i{padding:8px}#stats svg{width:17px;height:17px}.filters,.tools{padding:15px 12px;gap:6px}.filters select{min-width:0;flex:1;padding:10px 4px;font-size:12px}.search{min-width:100%}.search input{font-size:12px}form{grid-template-columns:1fr}h2{font-size:17px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.intro #add{background:linear-gradient(105deg,#c1f7d1,#e4f948);color:#073d26}.intro #add:hover{background:#e7ff85}.intro #export:hover{background:#ffffff33}.bar .active{border-color:#64be42}.hero{box-shadow:0 6px 20px #12622e10}input:focus,select:focus,button:focus-visible{outline:2px solid #389952;outline-offset:2px}#stats{display:flex;align-items:center;gap:6px;--unit:25%;--side:0%;user-select:none}
+#stats .window{min-width:0;flex:1;overflow:hidden;padding:12px 0 19px;touch-action:pan-y}
+#stats .track{display:flex;transform:translateX(calc(var(--side) - var(--unit) + var(--step,0)*var(--unit)));perspective:900px}
+#stats .cell{flex:none;width:var(--unit);display:grid;place-items:center}
+#stats .arrow{display:grid;place-items:center;background:white;color:#096a45;border-radius:50%;padding:0;width:36px;height:36px;font:27px/1 Arial}
+#stats [data-stat]{--tone:#007951;--light:#b8f5d5;--deep:#00553a;width:min(94%,196px);aspect-ratio:1;position:relative;display:grid;place-items:center;padding:0;border-radius:50%;border:0;box-shadow:0 10px 13px -8px #16391f80,0 2px 0 var(--deep);transition:transform .35s;cursor:grab;isolation:isolate;container-type:inline-size}
+#stats [data-stat="1"]{--tone:#689914;--deep:#416407;--light:#eaff98}
+#stats [data-stat="2"]{--tone:#c18313;--deep:#885300;--light:#fff0a1}
+#stats [data-stat="3"]{--tone:#d2663e;--deep:#95361d;--light:#ffd6b5}
+.vinyl{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 1px,#ffffff60 1.4px,transparent 2.2px),conic-gradient(from 25deg,var(--deep),var(--tone),var(--light),white,var(--tone),var(--deep),var(--tone),var(--light),white,var(--tone),var(--deep));box-shadow:inset 0 0 0 2px var(--tone),inset 0 0 0 4px #fff9;transition:rotate .8s}
+#stats .label{position:absolute;inset:14%;border-radius:50%;background:linear-gradient(140deg,#fff 30%,color-mix(in srgb,var(--light) 50%,white));box-shadow:0 0 0 2px #fffc,0 0 0 5px #00281430,inset 0 0 0 1px var(--light);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1cqi;color:var(--deep);text-align:center;font-size:7cqi;line-height:1.1}
+#stats .label span{max-width:80%;text-wrap:balance}
+#stats .label svg{width:12cqi;height:12cqi}
+#stats strong{color:#132f26;font-size:18cqi;line-height:1.1}
+#stats [data-stat]:hover{transform:translateY(-6px) scale(1.03)}
+#stats [data-stat]:hover .vinyl{rotate:160deg}
+#stats.moving{pointer-events:none}
+.moving .vinyl{animation:twirl .52s ease-out}
+.moving .cell{animation:tilt .5s}
+@keyframes twirl{to{rotate:230deg}}@keyframes tilt{50%{transform:rotateY(-24deg) scale(.9)}}
+@media(max-width:800px){#stats{--unit:50%}}
+@media(max-width:510px){#stats{--unit:72%;--side:14%}#stats .arrow{width:28px;height:28px}#stats .window{mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}}
+
+#stats .cell{grid-template-columns:100%}#stats .label{pointer-events:none}#stats .vinyl{pointer-events:none}#template{max-width:100%;margin-bottom:8px}#adjust button{display:inline-flex;margin:6px 5px 6px 0}summary{cursor:pointer;color:#08794c;font-weight:700}#paper{margin-bottom:12px}@media(prefers-reduced-motion:reduce){#stats *{transition:none!important}}</style>
+<header><div class="wrap bar"><strong><i data-i="book"></i>ICOPE</strong><nav><button class="active" data-tab="0">Registry</button><button data-tab="1">Batches</button><button data-tab="2">Certificates</button></nav><button id="mode">View demo</button><b class="avatar">IC</b></div></header>
+<main class="wrap">
+<section class="hero"><div class="art"><div class="disc"><div>ICOPE</div></div><div class="slot"></div></div><div class="intro"><small id="label">TRAINING MANAGEMENT</small><h1>Training registry</h1><p>Explore enrollment, payment and certificate tools. Use fictional data only.</p><button id="add"><i data-i="plus"></i>New enrollment</button><button id="export"><i data-i="down"></i>Export CSV</button></div></section>
+<div id="stats" aria-label="Enrollment summaries"></div><section class="panel"><div class="tools"><h2>Enrollment records</h2><span id="count"></span><button id="refresh" title="Refresh records" aria-label="Refresh records"><i data-i="refresh"></i></button></div>
+<div class="filters"><label class="search"><i data-i="search"></i><input id="query" placeholder="Search name, contact, batch or certificate no." aria-label="Search records"></label><select id="year" aria-label="Year"></select><select id="batch" aria-label="Batch"></select><button id="more"><i data-i="filter"></i>Filters</button></div>
+<div class="filters" id="extra" hidden><input type="date" id="date" aria-label="Training on date"><select id="pay" aria-label="Payment"><option value="">All payments</option><option>Paid</option><option>Partial</option><option>Unpaid</option></select><select id="cert" aria-label="Certificate status"><option value="">All certificates</option><option>Pending</option><option>Issued</option><option>Revoked</option></select><button id="clear">Clear all</button></div>
+<div id="rows"></div></section><footer>ICOPE Incorporated &nbsp; / &nbsp; Public demo · No records are saved</footer></main>
+<dialog><div class="tools"><h2 id="title"></h2><button id="close" aria-label="Close">✕</button></div><div id="body"></div></dialog><script>let background=null
+const positions={Number:[81,18,1.7],Name:[50,42,4.7],Training:[50,52,1.85],Issued:[50,73,1.95]}
+const defaults=structuredClone(positions)
+function words(n){
+ const a='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ')
+ return n<20?a[n]:n<100?['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'][Math.floor(n/10)]+(n%10?' '+a[n%10]:''):String(n)
+}
+function dates(r){
+ const parse=s=>new Date(s+'T12:00:00Z'), month=d=>d.toLocaleString('en-US',{month:'long',timeZone:'UTC'}),day=d=>d.getUTCDate(),yr=d=>d.getUTCFullYear()
+ let a=parse(r.start),b=parse(r.end),i=parse(r.issued||r.end),n=1+(b-a)/86400000,h=Number(r.hours),j=day(i)
+ let range=month(a)+' '+day(a)+(yr(a)!==yr(b)?', '+yr(a):'')+(n===1?'':' - '+(month(a)===month(b)&&yr(a)===yr(b)?'':month(b)+' ')+day(b))+', '+yr(b)
+ return {training:'training facility for attending the '+words(n)+'('+n+') day'+(n===1?'':'s')+' or '+words(h)+'('+h+') hour seminar-workshop from '+range,issue:'Given this '+j+([11,12,13].includes(j)?'th':({1:'st',2:'nd',3:'rd'}[j%10]||'th'))+' day of '+month(i)+', '+yr(i)}
+}
+function draw(r,sample){
+const c=document.createElement('canvas');c.width=2400;c.height=background?Math.round(2400*background.height/background.width):1800
+const g=c.getContext('2d'),ink='#151515'
+g.fillStyle='white';g.fillRect(0,0,c.width,c.height)
+function line(s,y,size,bold=false,x=1200,width=2180,font='Times New Roman'){
+g.fillStyle=ink;g.font=(bold?'bold ':'')+size+'px "'+font+'",serif';g.textAlign='center';g.fillText(s,x,y,width)}
+const {training,issue}=dates(r)
+if(background)g.drawImage(background,0,0,c.width,c.height)
+else{
+for(let i of [31,48]){g.strokeStyle='#ab863a';g.lineWidth=i===31?8:2;g.strokeRect(i,i,2400-i*2,1800-i*2)}
+line('INTERNATIONAL CENTRE OF PROFESSIONAL',122,59,true)
+line('ENTREPRENEURS ( ICOPE ) INCORPORATED',192,59,true)
+line('A Department of Tourism Accredited Training Facility',255,41)
+line('CERTIFICATE OF TRAINING',497,104,true)
+line('is presented to',585,45)
+line('For having satisfactorily fulfilled the studies and requirements prescribed by the',875,43)
+let parts=r.course.split(/\s+—\s+/)
+line(parts[0].toUpperCase(),1070,75,true)
+line(parts.slice(1).join(' — '),1140,53,true)
+if(r.course===base.course){
+line('A training program approved by Tourism Industry Board Foundation Inc.',1208,42)
+line('and accredited by Department of Tourism',1258,42)}
+for(let [x,n,t] of [[587,r.trainer,'Resource Person'],[1813,r.president,'President / C.E.O']]){
+line(n,1530,47,true,x,970);line(t,1590,43,false,x,970)}
+line(r.facility,1714,38,true)
+}
+for(let [k,s] of Object.entries({Number:'No. * '+(r.code||'Pending'),Name:r.name,Training:training,Issued:issue})){
+let [x,y,z]=positions[k];line(s,c.height*y/100,24*z,k==='Name',24*x,Math.min(k==='Number'?820:2190,48*Math.min(x,100-x)),k==='Name'?'Georgia':'Times New Roman')}
+if(sample||r.status!=='Issued'){g.translate(1200,c.height/2);g.rotate(-.38);g.globalAlpha=.14;line(sample?'SAMPLE':'DRAFT',0,345,true,0,1950)}
+return c
+}
+function pdf(c){
+const height=Math.round(842*(c.height||1800)/2400);const jpeg=atob(c.toDataURL('image/jpeg',.96).split(',')[1])
+let s='%PDF-1.4\n',a=[]
+function obj(t){a.push(s.length);s+=a.length+' 0 obj\n'+t+'\nendobj\n'}
+obj('<< /Type /Catalog /Pages 2 0 R >>');obj('<< /Type /Pages /Kids [3 0 R] /Count 1 >>')
+obj('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 '+height+'] /Resources << /XObject << /I 4 0 R >> >> /Contents 5 0 R >>')
+obj('<< /Type /XObject /Subtype /Image /Width 2400 /Height '+(c.height||1800)+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n'+jpeg+'\nendstream')
+let q='q 842 0 0 '+height+' 0 0 cm /I Do Q';obj('<< /Length '+q.length+' >>\nstream\n'+q+'\nendstream')
+let start=s.length;s+='xref\n0 6\n0000000000 65535 f \n'+a.map(i=>String(i).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF'
+return new Blob([Uint8Array.from(s,x=>x.charCodeAt(0))],{type:'application/pdf'})
+}
+
+let currentDisc=0,drag=null,blocked=0
+function slide(n){
+ currentDisc=(currentDisc+n+4)%4
+ const deck=el('stats')
+ if(!deck.querySelector)return
+ const track=deck.querySelector('.track')
+ if(!track||deck.classList.contains('moving'))return
+ track.style.transition=matchMedia('(prefers-reduced-motion: reduce)').matches?'none':'transform .48s cubic-bezier(.22,.8,.25,1)'
+ track.style.setProperty('--step',-n)
+ deck.classList.add('moving');setTimeout(()=>deck.classList.remove('moving'),505)
+ const done=()=>{if(track.isConnected){deck.classList.remove('moving');deck.innerHTML=discs();wireDiscs()}}
+ setTimeout(done,matchMedia('(prefers-reduced-motion: reduce)').matches?0:500)
+}
+function discs(){
+ let counts=[data.length,...['Issued','Pending'].map(x=>data.filter(r=>r.status===x).length),data.filter(r=>r.payment!=='Paid').length]
+ return '<button class="arrow back" aria-label="Previous disc">‹</button><div class="window"><div class="track">'+Array.from({length:6},(_,j)=>{
+ let i=(currentDisc+j+3)%4
+ return '<div class="cell"><button data-stat="'+i+'" '+(j===0||j===5?'tabindex="-1" aria-hidden="true"':'')+'><span class="vinyl"></span><span class="label">'+icon(['users','award','clock','card'][i])+'<strong>'+(loading||error?'–':counts[i])+'</strong><span>'+['Total enrolled','Certificates issued','Pending certificates','Outstanding payments'][i]+'</span></span></button></div>'
+ }).join('')+'</div></div><button class="arrow forward" aria-label="Next disc">›</button>'
+}
+function wireDiscs(){
+ const deck=el('stats')
+ if(!deck.querySelector)return
+ const w=deck.querySelector('.window')
+ deck.querySelector('.back').onclick=()=>slide(-1)
+ deck.querySelector('.forward').onclick=()=>slide(1)
+ deck.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();slide(e.key==='ArrowLeft'?-1:1);setTimeout(()=>deck.querySelectorAll('[data-stat]')[1]?.focus({preventScroll:true}),520)}}
+ w.onpointerdown=e=>{if(e.button!==0)return;drag=e.clientX;blocked=0;e.target.setPointerCapture?.(e.pointerId)}
+ w.onpointermove=e=>{if(drag===null)return;let dx=e.clientX-drag;if(Math.abs(dx)>6){blocked=Date.now()+400;w.firstElementChild.style.translate=Math.max(-70,Math.min(70,dx*.45))+'px'}}
+ w.onpointerup=e=>{if(drag===null)return;let dx=e.clientX-drag;drag=null;w.firstElementChild.style.translate='';if(Math.abs(dx)>28){blocked=Date.now()+400;slide(dx<0?1:-1)}}
+ w.onpointercancel=()=>{drag=null;w.firstElementChild.style.translate=''}
+ w.onclick=e=>{let b=e.target.closest('[data-stat]');if(!b||Date.now()<blocked)return;let i=+b.dataset.stat;currentDisc=i;navigate(i===1||i===2?2:0);el('extra').hidden=!i;if(i){if(i===3)el('pay').value='Outstanding';else el('cert').value=i===1?'Issued':'Pending';render()}}
+}
+
+const $=s=>document.querySelector(s),el=id=>$('#'+id),all=s=>[...document.querySelectorAll(s)]
+const paths={book:'M2 5 Q7 3 12 7 Q17 3 22 5 V19 Q17 17 12 21 Q7 17 2 19Z M12 7V21 M6 2L12 5L18 2',plus:'M12 4V20M4 12H20',down:'M12 3V16M6 10L12 16L18 10M3 16V21H21V16',search:'M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M16 16L22 22',filter:'M3 7H8M12 7H21M3 17H14M18 17H21M8 4V10H12V4ZM14 14V20H18V14Z',refresh:'M20 10A8 8 0 1 0 19 17M20 4V10H14',users:'M12 8A4 4 0 1 1 4 8A4 4 0 1 1 12 8M1 21Q1 14 8 14T15 21M16 4Q23 8 16 12M18 15Q23 16 23 21',award:'M19 9A7 7 0 1 1 5 9A7 7 0 1 1 19 9M8 15L7 22L12 19L17 22L16 15M10 9L12 11L15 7',clock:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 14',card:'M2 5H22V19H2ZM2 10H22M6 15H10'}
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+all('[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i))
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const base={name:'',contact:'',email:'',batch:'',start:'',end:'',course:'Travel & Tour Agency — Business Operations and Management Course',hours:'21',training:'Enrolled',payment:'Unpaid',reference:'',status:'Pending',code:'',issued:'',trainer:'SAMPLE TRAINER',president:'SAMPLE DIRECTOR',facility:'DEMO ONLY',notes:''}
+const demo=['Andrea Reyes','Miguel Santos','Isabel Cruz','Paolo Garcia','Camille Lim','Nico Torres'].map((name,i)=>{let date='2026-'+(12-Math.floor(i/2))+'-0';return {...base,name,id:String(i),contact:'09XX XXX 000'+i,batch:'B-'+(24-Math.floor(i/2)),start:date+'7',end:date+'9',payment:['Paid','Partial','Paid','Unpaid','Paid','Paid'][i],training:i===1?'Enrolled':'Completed',status:i%2?'Pending':'Issued',code:i%2?'':'DEMO-00'+(10+i),issued:i%2?'':date+'9'}})
+let data=[],sample=true,tab=0,list=[],loading=true,error='',busy=false
+const dialog=$('dialog'),keys=['year','batch','pay','cert','date','query'],val=k=>el(k).value
+const date=s=>new Date(s+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+const pill=s=>'<span class="pill '+esc(s)+'">'+esc(s)+'</span>'
+function options(){
+ for(let [k,title,fn] of [['year','All years',r=>r.start.slice(0,4)],['batch','All batches',r=>r.batch]]){
+ let prev=val(k),a=[...new Set(data.map(fn))].sort().reverse()
+ el(k).innerHTML='<option value="">'+title+'</option>'+a.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')
+ if(a.includes(prev))el(k).value=prev
+ }}
+async function load(){
+ if(busy)return
+ loading=true;data=[];error='';render()
+ try{data=demo.slice()}
+ catch{data=[];error='Cannot load records. Please refresh.'}
+ loading=false;options();render()}
+function reset(){keys.forEach(k=>el(k).value='');render()}
+function navigate(n){tab=n;reset()}
+function render(){
+ el('mode').textContent='Reset demo';el('label').textContent=sample?'LIVE DEMO  /  TEMPORARY RECORDS':'ICOPE  /  TRAINING MANAGEMENT'
+ el('add').disabled=loading||!!error
+ all('[data-tab]').forEach((b,i)=>b.classList.toggle('active',i===tab))
+ $('.panel h2').textContent=['Enrollment records','Training batches','Certificate records'][tab]
+ el('stats').innerHTML=discs();wireDiscs()
+ const [y,b,p,c,d,q]=keys.map(val)
+ list=data.filter(r=>(!y||r.start.startsWith(y))&&(!b||r.batch===b)&&(!p||(p==='Outstanding'?r.payment!=='Paid':r.payment===p))&&(!c||r.status===c)&&(!d||r.start<=d&&r.end>=d)&&Object.values(r).join(' ').toLowerCase().replace(/\s/g,'').includes(q.toLowerCase().replace(/\s/g,'')))
+ el('export').disabled=!list.length
+ let groups=Object.values(Object.groupBy(list,r=>JSON.stringify([r.batch,r.start,r.end,r.course])))
+ el('count').textContent=tab===1?groups.length:list.length
+ let heads=tab===1?['Batch','Course','Training dates','Enrolled','Issued','']:['Trainee','Batch','Training dates','Payment','Certificate','']
+ const range=r=>date(r.start)+' – '+date(r.end)
+ let rows=tab===1?groups.map((g,i)=>'<tr><td>'+esc(g[0].batch)+'</td><td class="course">'+esc(g[0].course)+'</td><td>'+range(g[0])+'</td><td>'+g.length+'</td><td>'+g.filter(x=>x.status==='Issued').length+'</td><td><button data-g="'+i+'">View →</button></td></tr>'):list.map((r,i)=>'<tr><td><button class="person" data-edit="'+i+'"><span>'+esc(r.name.split(/\s+/).map(x=>x[0]).slice(0,2).join(''))+'</span><div>'+esc(r.name)+'<sub>'+esc(r.contact||r.email||r.training)+'</sub></div></button></td><td>'+esc(r.batch)+'</td><td>'+range(r)+'</td><td>'+pill(r.payment)+'</td><td>'+pill(r.status)+'<sub>'+esc(r.code)+'</sub></td><td><button data-view="'+i+'">'+(r.status==='Issued'?'View PDF':'Review')+' →</button></td></tr>')
+ el('rows').innerHTML=list.length?'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>':'<center>'+icon('book')+'<h3>'+(loading?'Loading records…':error|| (data.length?'No matching records':'Your registry is ready'))+'</h3>'+(!loading&&!error?(data.length?'<button id="empty">Clear filters</button>':'Add your first trainee or <button id="empty">Explore demo records</button>'):'')+'</center>'
+ if(el('empty'))el('empty').onclick=data.length?reset:()=>el('mode').click()
+ all('[data-g]').forEach((b,i)=>b.onclick=()=>{tab=0;el('batch').value=groups[i][0].batch;el('date').value=groups[i][0].start;el('extra').hidden=false;render()})
+ all('[data-edit]').forEach((b,i)=>b.onclick=()=>edit(list[i]))
+ all('[data-view]').forEach((b,i)=>b.onclick=()=>list[i].status==='Issued'?preview(list[i]):edit(list[i]))
+}
+el('pay').add(new Option('Outstanding','Outstanding'))
+all('[data-tab]').forEach((b,i)=>b.onclick=()=>navigate(i))
+keys.forEach(k=>el(k).oninput=render)
+el('more').onclick=()=>el('extra').hidden=!el('extra').hidden
+el('clear').onclick=reset;el('refresh').onclick=load
+el('mode').onclick=()=>{if(loading)return;currentDisc=0;navigate(0);load()}
+el('close').onclick=()=>dialog.close()
+el('add').onclick=()=>edit(base)
+function saveFile(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+el('export').onclick=()=>{let keys=Object.keys(base);saveFile(new Blob(['\ufeff'+[keys,...list.map(r=>keys.map(k=>r[k]))].map(row=>row.map(x=>'"'+String(x??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}),(sample?'Demo-':'')+'ICOPE-records.csv')}
+load()
+function openPanel(title,html){
+ el('title').textContent=title;el('body').innerHTML=html;if(!dialog.open)dialog.showModal();dialog.scrollTop=0
+}
+const titles=['Full name','Contact number','Email address','Batch code','Training start','Training end','Course title','Hours','Training status','Payment status','Payment reference','Certificate status','Certificate number','Issue date','Resource person','President / CEO','Accreditation code','Internal notes']
+const choices={status:['Pending','Issued','Revoked'],training:['Enrolled','Completed','Cancelled'],payment:['Unpaid','Partial','Paid']}
+function edit(r){
+ let fields=Object.keys(base).map((k,i)=>{
+ let type=['start','end','issued'].includes(k)?'date':k==='email'?'email':k==='hours'?'number':'text'
+ let req=['name','batch','course','hours','start','end'].includes(k)
+ return (i===0?'<h3>Trainee details</h3>':i===3?'<h3>Training & payment</h3>':i===11?'<h3>Certificate details</h3>':'')+'<label class="'+(['course','name','notes'].includes(k)?'wide':'')+'">'+titles[i]+(req?' *':'')+(choices[k]?'<select name="'+k+'">'+choices[k].map(v=>'<option '+(v===r[k]?'selected':'')+'>'+v+'</option>').join('')+'</select>':'<input maxlength="240" type="'+type+'" min="1" name="'+k+'" value="'+esc(r[k])+'" '+(req?'required':'')+'>')+'</label>'
+ }).join('')
+ openPanel((sample?'Demo · ':'')+(r.id?'Edit enrollment':'New enrollment'),'<form autocomplete="off"><div class="wide">Use fictional information only. Edits reset when the page reloads.</div>'+fields+'<div class="wide" id="msg"></div><div class="actions"><button type="button" id="draft">Preview draft</button><button class="primary">Save record</button></div></form>')
+ let f=$('form'),get=()=>({...r,...Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,x.trim()]))})
+ el('draft').onclick=()=>{if(f.reportValidity())preview(get(),true)}
+ f.onsubmit=async e=>{
+ e.preventDefault();let d=get(),msg=el('msg')
+ if(!d.name||!d.batch||!d.course||d.end<d.start||d.status==='Issued'&&(!d.code||!d.issued||d.issued<d.end||d.training!=='Completed')){msg.textContent='Check fields and dates. Issuing requires completed training, a certificate number and an issue date on or after training ends.';return}
+ if(busy)return
+ busy=true;msg.textContent='Saving…'
+ try{
+ if(sample){
+ if(d.code&&data.some(x=>x.id!==d.id&&x.code.toUpperCase().replace(/\s/g,'')===d.code.toUpperCase().replace(/\s/g,'')))throw Error('Duplicate certificate number')
+ d.id=d.id||crypto.randomUUID()
+ 
+ }
+ data=[d,...data.filter(x=>x.id!==d.id)];options();navigate(0);dialog.close();if(d.status==='Issued')preview(d)
+ }catch(e){msg.textContent=e.message}finally{busy=false}
+ }
+}
+async function preview(r,draft=false){
+ openPanel('Certificate preview','<div id="paper"></div><p id="notice"></p><div class="actions"><button id="edit">Edit record</button>'+(draft?'':'<button id="share">Share PDF</button><button class="primary" id="pdf">Download PDF</button>')+'</div><p id="hint"></p>')
+ el('edit').onclick=()=>edit(r)
+ function paint(){
+ let c=draw(draft?{...r,status:'Pending'}:r,sample)
+ el('paper').replaceChildren(c)
+ el('notice').textContent='Sample layout only. Not valid for certification.'
+ if(draft)return
+ const check=()=>background||sample||confirm("The original artwork is not loaded. Continue with the basic layout?");const file=()=>new File([pdf(c)],(sample?'SAMPLE-':'')+'ICOPE-'+r.code.replace(/[^a-z0-9_-]/gi,'_')+'.pdf',{type:'application/pdf'})
+ el('pdf').onclick=()=>{if(!check())return;let f=file();saveFile(f,f.name)}
+ el('share').onclick=async()=>{if(!check())return;let f=file();try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],title:'Certificate of Training'});else throw Error()}catch(e){if(e.name!=='AbortError'){saveFile(f,f.name);el('hint').textContent='Attach the downloaded PDF to your email.'}}}
+ }
+ paint()
+}</script></html>
