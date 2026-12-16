@@ -1,9 +1,9 @@
 <!doctype html><html lang="fil"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Gapan Works • Site study</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#193b32;background:#f8f8f3;font:14px Arial,sans-serif}header,nav,.bar,footer{display:flex;align-items:center;gap:8px}header{height:72px;padding:0 3%;border-bottom:1px solid #ced4cb}b{font-size:21px;letter-spacing:-1px}small,em{font: bold 10px monospace;letter-spacing:1.4px;text-transform:uppercase}header small{margin-left:auto}button{font:600 13px Arial;color:inherit;background:#fffef9;border:1px solid #d5dbd2;padding:11px 15px;border-radius:9px;cursor:pointer}button:hover{border-color:#426957}button.on{background:#193e34;color:white}main{display:grid;grid-template-columns: minmax(0,1fr) 340px;height:calc(100dvh - 72px)}section{position:relative;overflow:hidden;background:radial-gradient(#a7b3a644 1px,transparent 1.3px) center/18px 18px,#e9ede5}canvas{width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}nav,.bar,footer{position:absolute;left:20px}nav{top:20px}.bar{bottom:22px}footer{bottom:22px;right:20px;left:auto}footer button{font-size:18px;padding:8px;width:39px}aside{padding:30px 24px;overflow:auto;border-left:1px solid #cfd6cb}h1{font-size:31px;line-height:1.03;letter-spacing:-1.4px;margin:12px 0}p{line-height:1.55;color:#50625b;margin:10px 0 20px}em{color:#ae4b24}hr{border:0;border-top:1px solid #d5dcd1;margin:20px 0}#choices button{display:flex;width:100%;text-align:left;align-items:center;gap:10px;margin-top:7px;padding:13px 10px}i{width:10px;height:10px;border-radius:50%}span{margin-left:auto;font:12px monospace}summary{cursor:pointer;font-weight:bold;padding:9px 0}details{font-size:13px}#tip{position:absolute;bottom:70px;width:100%;text-align:center;font:11px monospace;pointer-events:none}#photo{background:#f8f8f3}svg{margin-right:5px} @media(max-width:850px){main{display:block;height:auto}header{height:58px}header small{font-size:8px;letter-spacing:.6px}b{font-size:18px}section{height:60dvh;min-height:410px}aside{padding:20px}nav,.bar{left:9px;gap:4px}nav{top:10px}button{padding:10px 8px;font-size:12px}footer{right:8px;gap:3px}footer button{width:31px;padding:6px 0}.bar,footer{bottom:10px}#tip{bottom:54px;font-size:10px}h1{font-size:26px}}
-</style>
+nav{flex-wrap:wrap;right:10px;gap:4px}nav button{padding:10px 9px}#board{position:absolute;inset:78px 8px 58px;overflow:auto}#board svg{width:100%;height:100%;display:block;margin:auto}.sheet canvas,.sheet footer,.sheet .bar,.sheet #tip,#enlarge{display:none}.sheet #enlarge{display:block;position:absolute;bottom:10px;left:15px}table{width:100%;font:13px monospace;border-collapse:collapse}th,td{padding:7px 2px;text-align:left;border-bottom:1px solid #dce1d9}td:last-child,th:last-child{text-align:right}th{color:#61766d}h2{font-size:19px}@media(max-width:850px){nav button{font-size:11px;padding:9px 6px}#board{top:82px}}@media(min-width:851px) and (max-width:970px){nav button{font-size:12px;padding:9px 6px}}</style>
 <header><svg width="34" height="34" viewBox="0 0 34 34"><path fill="#204738" d="M1 10L17 1 33 10 17 19ZM1 14L15 22V33L1 25Z"/><path fill="#db6536" d="M19 22L33 14V25L19 33Z"/></svg><b>Gapan Works</b><small>Sto. Niño · Gapan City</small></header>
-<main><section><canvas></canvas><nav><button id="home">3D View</button><button id="topview">Site Plan</button><button id="street">Frontage</button><button id="old">Existing</button></nav><div id="tip">Drag to orbit · Scroll or pinch to zoom · Tap a label</div>
+<main><section><canvas></canvas><div id="board" hidden></div><button id="enlarge">Zoom / Fit</button><nav><button id="survey">Sukat</button><button id="locationPlan">Location</button><button id="home">3D View</button><button id="topview">Site Plan</button><button id="street">Frontage</button><button id="old">Existing</button></nav><div id="tip">Drag to orbit · Scroll or pinch to zoom · Tap a label</div>
 <div class="bar"><button id="roof">Roof</button><button id="labels">Labels</button><button id="route">Routes</button></div><footer><button title="Zoom out" id="minus">−</button><button title="Zoom in" id="plus">+</button><button title="Reset" id="reset">↺</button><button title="Save view as PNG" id="save">↓</button></footer></section>
 <aside><em id="tag"></em><h1 id="title"></h1><p id="desc"></p><small>Explore the site</small><div id="choices"></div><hr><small>Design notes</small>
 <details><summary>Production flow</summary><p>Sa harap, puwedeng gawing receiving at sample display ang bahagi ng kasalukuyang tindahan. Sa likod, mula sa loading bay papunta sa material racks, cutting, printing, assembly, quality check at packing. Maglaan ng hiwalay na staff WC at utility area. Ipa-review muna ang ventilation, power, at anumang hot work o solvent use.</p></details>
@@ -117,7 +117,7 @@ for(let k of ['home','old','topview','street','roof','route','labels'])$(k).clas
 }
 function info(n){choice=n;let r=data[n];$('title').textContent=r[3];$('desc').textContent=r[4];$('tag').textContent=r[5];$('choices').innerHTML=data.map(([s,q,h],j)=>'<button class="'+(j==n?'on':'')+'" onclick="focusOn('+j+')"><i style="background:'+h+'"></i>'+s+'<span>'+q+'</span></button>').join('')}
 function focusOn(n){if(!n)return view('home');mode='detail';info(n);[X,Z,zoom,a,e]=[[],[14,12,2,.38,.55],[-28,54,2.45,.46,1.04],[-3,42,1.53,.27,1.18],[17,61,4.3,.18,1.12],[39,44,2.35,0,1.55]][n];roof=n!=2&&n!=4;route=n==3;labels=true;draw()}
-function view(m){mode=m;X=4;Z=34;a=.48;e=.79;zoom=1;roof=labels=true;route=false;info(0)
+function view(m){exitPlan();mode=m;X=4;Z=34;a=.48;e=.79;zoom=1;roof=labels=true;route=false;info(0)
 if(m=='topview'){a=0;e=Math.PI/2;X=9;Z=32;zoom=.93}
 if(m=='street'){X=17;Z=7;a=.23;e=.28;zoom=1.98;info(1)}
 if(m=='old'){$('title').textContent='Existing site';$('desc').textContent='Bahay at tindahan sa harap, Fuel Gold sa kanan, at vacant lot sa likod. Tantiya ang mga gusali at puno.'}
@@ -136,6 +136,54 @@ c.onpointerdown=o=>{c.setPointerCapture(o.pointerId);pointers.set(o.pointerId,[o
 c.onpointermove=o=>{if(!pointers.has(o.pointerId))return;let [x,y]=pointers.get(o.pointerId),dx=o.clientX-x,dy=o.clientY-y,d=pointers.size==2?dist():0;pointers.set(o.pointerId,[o.clientX,o.clientY]);moved+=Math.abs(dx)+Math.abs(dy);if(d)return scale(dist()/d);if(o.shiftKey||o.buttons==2){X-=(dx*A+dy*B/E)*D/S;Z-=(dx*B-dy*A/E)*D/S}else{a+=dx*.009;e=Math.max(.13,Math.min(Math.PI/2,e+dy*.008))}draw()}
 c.oncontextmenu=o=>o.preventDefault();c.onpointercancel=o=>pointers.delete(o.pointerId)
 c.onpointerup=o=>{pointers.delete(o.pointerId);draw();if(moved<5)for(let [x,y,w,n] of hits)if(o.offsetX>=x&&o.offsetX<=x+w&&o.offsetY>=y&&o.offsetY<=y+22){focusOn(n);break}}
-window.onresize=draw;view('home')
+const rows=[['S 21°47′ E','34.27'],['N 72°21′ E','18.10'],['N 72°17′ E','26.56'],['S 16°50′ E','41.15'],['S 77°03′ W','77.29'],['N 15°30′ W','14.96'],['N 30°57′ W','12.03'],['N 63°55′ E','12.83'],['N 16°22′ W','40.44'],['N 72°21′ E','19.44'],['S 30°57′ E','12.03'],['S 77°33′ W','34.97'],['N 13°25′ W','1.73'],['N 60°18′ E','32.65']]
+const aside=document.querySelector('aside'),original=aside.innerHTML,board=$('board')
+function survey(loc=false){
+board.hidden=false;document.querySelector('section').classList.add('sheet')
+for(let k of ['home','old','topview','street','survey','locationPlan'])$(k).classList.toggle('on',k==(loc?'locationPlan':'survey'))
+let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 800" font-family="Arial" text-anchor="middle" fill="#193e34">'
+function txt(x,y,s,size=18,fill='#193e34',deg=0){svg+='<text transform="translate('+x+' '+y+') rotate('+deg+')" font-size="'+size+'" font-weight="bold" fill="'+fill+'">'+s+'</text>'}
+function poly(p,fill,stroke='#234635',w=2){svg+='<polygon points="'+p.map(v=>v.join(',')).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'}
+function rect(x,y,w,h,f){svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>'}
+let points=site.map(([x,z])=>[610-x*8,110+z*8]),wing=[points[7],points[6],[89.3,517],[90.3,503.1]]
+rect(4,4,1072,792,'#f9faf4')
+rect(6,25,1068,64,'#dfe3dd');txt(535,65,'JOSE ABAD SANTOS AVE  /  PROVINCIAL ROAD',21)
+txt(119,65,'← PAMPANGA',18);txt(951,65,'CITY PROPER →',18)
+poly(wing,'#d6e7be');poly(points,'#e4eedb')
+if(loc){
+rect(156,119,283,213,'#eddcc5');txt(296,213,'FUEL GOLD',26);txt(296,244,'Gas station',19)
+rect(647,119,171,216,'#eae8de');txt(731,223,'RMJ',24)
+rect(829,119,111,216,'#eae8de');txt(884,223,'7-Eleven',22)
+rect(956,90,31,287,'#dfe3dd');txt(172,754,'LOCATION PLAN',20);txt(172,780,'Landmarks not to scale',16)
+txt(585,130,'Gate',15);txt(585,237,'ACCESS',15,'#27735d',90)
+txt(667,539,'VACANT LOT',37);txt(667,574,'Lot 2357-B',24);txt(233,499,'Lot 4397',17)
+}else{
+txt(675,510,'LOT 2357-B',30);txt(675,548,'≈ 3,582 m²',26);txt(675,578,'Approx. total lot area',16)
+txt(271,502,'4397',18);txt(238,586,'LOT 4397  ·  227 m²',18)
+txt(770,247,'LOT 2537-A',17,'#788475');txt(314,257,'LOT 2536',17,'#788475')
+txt(640,754,'MANILA RAILROAD CO.',17,'#788475',4.7)
+}
+rect(462,135,96,176,'#be4235');txt(510,217,'HOUSE',19,'white');txt(510,242,'Existing',15,'white')
+if(!loc){
+function dims(p,start,offsets){p.forEach(([x,y],j)=>{let [u,v]=p[(j+1)%p.length],deg=Math.atan2(v-y,u-x)*180/Math.PI;if(deg>90)deg-=180;if(deg< -90)deg+=180
+let [dx,dy]=offsets[j];if(start+j!=10)txt((x+u)/2+dx,(y+v)/2+dy,rows[start+j][1]+' m',19,'#144e40',deg)
+svg+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="#143f36"/>'
+})}
+dims(points,0,[[25,0],[0,-14],[0,-14],[24,0],[0,28],[-22,0],[24,1],[4,-15],[-20,0],[0,21]])
+dims(wing,10,[[0,0],[0,24],[-46,4],[0,-12]])
+points.forEach(([x,y],i)=>{let [u,v]=[[15,17],[13,22],[0,23],[-14,23],[-17,-13],[16,-10],[15,-10],[12,23],[-14,21],[-16,17]][i];txt(x+u,y+v,i+1,16,'#a3472a')})
+txt(85,544,'3′',16);txt(84,488,'4′',16);txt(195,674,'1′ = 8     •     2′ = 7',17)
+rect(93,723,80,7,'#193e34');rect(173,723,80,7,'#9cb49b');txt(93,752,'0',15);txt(173,752,'10',15);txt(253,752,'20 m',15)
+}
+board.innerHTML=svg+'</svg>'
+let table=(start,n)=>'<table><tr><th>Line</th><th>Bearing</th><th>Distance</th></tr>'+rows.slice(start,start+n).map(([b,d],i)=>'<tr><td>'+(i+1)+'–'+((i+1)%n+1)+'</td><td>'+b+'</td><td>'+d+' m</td></tr>').join('')+'</table>'
+aside.innerHTML=loc?'<em>02 / Location plan</em><h1>Lokasyon ng lote</h1><p>Sa mapa, nasa itaas ang kalsada. Ang pulang bahay ay nasa pagitan ng Fuel Gold at RMJ. Nasa likod nito ang vacant lot. Kapag nakaharap sa bahay mula sa kalsada, nasa kanan ang gas station.</p><button onclick="survey()">Tingnan ang mga sukat</button><p>Batay sa location sketch at street photos. Tantiya ang posisyon at laki ng bahay, gate at landmarks.</p>':'<em>01 / Gapan Cadastre</em><h1>Lot 2357-B</h1><p>Ang harap sa kalsada ay <strong>19.44 m</strong> (10–1). Pula ang tinatayang puwesto ng bahay. Ang ≈ 3,582 m² ay kalkulasyon ng buong lote, kasama ang bahagi ng bahay.</p>'+table(0,10)+'<h2>Lot 4397 · 227 m²</h2>'+table(10,4)+'<p>Magkasalo ang line 1–2 ng Lot 4397 at line 8–7 ng Lot 2357-B. Ang mga sukat ay binasa mula sa larawan ng technical description. I-verify sa original survey bago gamitin sa construction.</p>'
+aside.scrollTop=0;board.scrollLeft=0;board.scrollTop=0
+}
+function exitPlan(){if(!board.hidden){aside.innerHTML=original;board.hidden=true;document.querySelector('section').classList.remove('sheet');$('survey').classList.remove('on');$('locationPlan').classList.remove('on')}}
+$('survey').onclick=()=>survey();$('locationPlan').onclick=()=>survey(true)
+$('enlarge').onclick=()=>{let v=board.firstElementChild;v.style.width=v.style.width?'':'max(1080px,150%)';v.style.height=v.style.width?'auto':'';board.scrollLeft=(board.scrollWidth-board.clientWidth)/2}
+
+window.onresize=()=>{if(board.hidden)draw()};view('home');survey()
 </script></html>
 
