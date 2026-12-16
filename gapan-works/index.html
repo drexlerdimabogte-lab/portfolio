@@ -1,0 +1,141 @@
+<!doctype html><html lang="fil"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Gapan Works • Site study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193b32;background:#f8f8f3;font:14px Arial,sans-serif}header,nav,.bar,footer{display:flex;align-items:center;gap:8px}header{height:72px;padding:0 3%;border-bottom:1px solid #ced4cb}b{font-size:21px;letter-spacing:-1px}small,em{font: bold 10px monospace;letter-spacing:1.4px;text-transform:uppercase}header small{margin-left:auto}button{font:600 13px Arial;color:inherit;background:#fffef9;border:1px solid #d5dbd2;padding:11px 15px;border-radius:9px;cursor:pointer}button:hover{border-color:#426957}button.on{background:#193e34;color:white}main{display:grid;grid-template-columns: minmax(0,1fr) 340px;height:calc(100dvh - 72px)}section{position:relative;overflow:hidden;background:radial-gradient(#a7b3a644 1px,transparent 1.3px) center/18px 18px,#e9ede5}canvas{width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}nav,.bar,footer{position:absolute;left:20px}nav{top:20px}.bar{bottom:22px}footer{bottom:22px;right:20px;left:auto}footer button{font-size:18px;padding:8px;width:39px}aside{padding:30px 24px;overflow:auto;border-left:1px solid #cfd6cb}h1{font-size:31px;line-height:1.03;letter-spacing:-1.4px;margin:12px 0}p{line-height:1.55;color:#50625b;margin:10px 0 20px}em{color:#ae4b24}hr{border:0;border-top:1px solid #d5dcd1;margin:20px 0}#choices button{display:flex;width:100%;text-align:left;align-items:center;gap:10px;margin-top:7px;padding:13px 10px}i{width:10px;height:10px;border-radius:50%}span{margin-left:auto;font:12px monospace}summary{cursor:pointer;font-weight:bold;padding:9px 0}details{font-size:13px}#tip{position:absolute;bottom:70px;width:100%;text-align:center;font:11px monospace;pointer-events:none}#photo{background:#f8f8f3}svg{margin-right:5px} @media(max-width:850px){main{display:block;height:auto}header{height:58px}header small{font-size:8px;letter-spacing:.6px}b{font-size:18px}section{height:60dvh;min-height:410px}aside{padding:20px}nav,.bar{left:9px;gap:4px}nav{top:10px}button{padding:10px 8px;font-size:12px}footer{right:8px;gap:3px}footer button{width:31px;padding:6px 0}.bar,footer{bottom:10px}#tip{bottom:54px;font-size:10px}h1{font-size:26px}}
+</style>
+<header><svg width="34" height="34" viewBox="0 0 34 34"><path fill="#204738" d="M1 10L17 1 33 10 17 19ZM1 14L15 22V33L1 25Z"/><path fill="#db6536" d="M19 22L33 14V25L19 33Z"/></svg><b>Gapan Works</b><small>Sto. Niño · Gapan City</small></header>
+<main><section><canvas></canvas><nav><button id="home">3D View</button><button id="topview">Site Plan</button><button id="street">Frontage</button><button id="old">Existing</button></nav><div id="tip">Drag to orbit · Scroll or pinch to zoom · Tap a label</div>
+<div class="bar"><button id="roof">Roof</button><button id="labels">Labels</button><button id="route">Routes</button></div><footer><button title="Zoom out" id="minus">−</button><button title="Zoom in" id="plus">+</button><button title="Reset" id="reset">↺</button><button title="Save view as PNG" id="save">↓</button></footer></section>
+<aside><em id="tag"></em><h1 id="title"></h1><p id="desc"></p><small>Explore the site</small><div id="choices"></div><hr><small>Design notes</small>
+<details><summary>Production flow</summary><p>Sa harap, puwedeng gawing receiving at sample display ang bahagi ng kasalukuyang tindahan. Sa likod, mula sa loading bay papunta sa material racks, cutting, printing, assembly, quality check at packing. Maglaan ng hiwalay na staff WC at utility area. Ipa-review muna ang ventilation, power, at anumang hot work o solvent use.</p></details>
+<details><summary>Access at paupahan</summary><p>Target sa left gate ang 4.5 m delivery lane at 1.5 m walkway. Sukatin muna ang aktuwal na clear width at turning space. Kung kulang, bawasan ang programa o baguhin ang access. Walang ipinapalagay na daan sa gas station o likod. Puwedeng gawing maliliit na opisina ang units kung hindi angkop ang residential use.</p></details>
+<details><summary>Survey at limitations</summary><p>Lot 2357-B · Gapan Cadastre. Approximate outline mula sa bearings at distances. Ang 19.44 m ay line 10–1. Hiwalay ang Lot 4397 (227 m²) at walang itatayong gusali roon sa concept. Tantiya ang bahay, gate at mga katabing gusali. Ang “Existing” ay simplified context lang.</p><p>Concept study only. Ipa-verify sa geodetic engineer ang boundaries at sa architect, LGU at BFP ang land use, setbacks, fire separation, egress, drainage, utilities at parking bago magpagawa, lalo na sa tabi ng gas station.</p></details></aside></main>
+<script>
+const $=s=>document.getElementById(s),c=document.querySelector('canvas'),ctx=c.getContext('2d')
+const site=[[0,0],[-2.13,34.2],[-20.23,34.2],[-46.79,34.17],[-46.2,75.32],[30.82,68.99],[30.26,54.04],[33.03,42.33],[20.34,40.45],[19.44,0]]
+const data=[
+['Buong lote','2357-B','#91aa78','Signage workshop + paupahan','Sa likod ng bahay, nasa kaliwa ang production hall at nasa kanan ang apat na studio. Bukas ang gitna para sa delivery at pagliko ng sasakyan.','01   /   Master plan'],
+['Bahay at tindahan','Existing','#bf5440','Bahay sa harap','Panatilihin ang dalawang palapag at ang gate sa kaliwa. Puwedeng dito tumanggap ng orders at mag-display ng sample signs. Nasa kanan ang Fuel Gold kapag nakaharap sa bahay.','02   /   Retain'],
+['Production hall','720 m²','#da7937','Signage production','30 × 24 m na warehouse. Dalawang bay sa kanan ang nakaharap sa loading court. I-off ang Roof para makita ang racks, printer, cutting table, assembly at packing.','03   /   Proposed'],
+['Loading court','Open yard','#798c8d','Delivery at dispatch','Diretso mula sa gate ang delivery van, saka kakaliwa papunta sa warehouse. Panatilihing maluwag ang court. Kailangan pa ng turning test para sa aktuwal na truck.','04   /   Access'],
+['Paupahan','4 × 35 m²','#398875','Apat na studio','Bawat unit ay 5 × 7 m gross na may sariling pinto, kitchenette, CR at sleeping area. May shared veranda at tanim sa harap. I-check ang ingay at fire separation bago gawing tirahan.','05   /   Phase two'],
+['Garden strip','4397','#779755','Open space','Iwanang bukas ang makitid na triangular lot. Posibleng landscape strip kung kumpirmado ang ownership at mga limitasyon sa paggamit nito.','06   /   Reserve']]
+let a=.48,e=.79,zoom=1,X=0,Z=34,mode='home',choice=0,roof=true,labels=true,route=false,W,H,D,S,A,B,E,F,pix,buf,depth,hits=[],seed
+const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+function pt(x,z,y=0){x-=X;z-=Z;let t=z*A-x*B;return [W/2+S*(x*A+z*B),H*.49-S*(t*E+y*F),y*E-t*F]}
+function color(h,k=1){let n=parseInt(h,16);return 0xff000000|Math.min(255,(n>>16)*k)|Math.min(255,(n>>8&255)*k)<<8|Math.min(255,(n&255)*k)<<16}
+function tri([x,y,z],[u,v,w],[i,j,k],col){
+let l=Math.max(0,Math.ceil(Math.min(x,u,i))),r=Math.min(W-1,Math.floor(Math.max(x,u,i))),t=Math.max(0,Math.ceil(Math.min(y,v,j))),b=Math.min(H-1,Math.floor(Math.max(y,v,j)))
+let det=(v-j)*(x-i)+(i-u)*(y-j);if(Math.abs(det)<.0001)return
+let dx=(v-j)/det,dy=(i-u)/det,g=(j-y)/det,h=(x-i)/det
+for(let q=t;q<=b;q++){let m=(l-i)*dx+(q-j)*dy,n=(l-i)*g+(q-j)*h;for(let p=l+q*W,end=r+q*W;p<=end;p++,m+=dx,n+=g){if(m>=-.00001&&n>=-.00001&&m+n<=1.00001){let d=k+m*(z-k)+n*(w-k);if(d>=depth[p]-.00001){depth[p]=d;buf[p]=col}}}}}
+function face(ps,h,k){let p=ps.map(v=>pt(...v)),co=color(h,k);for(let i=2;i<p.length;i++)tri(p[0],p[i-1],p[i],co)}
+function slab(x,z,w,d,h,y=.02){face([[x,z,y],[x+w,z,y],[x+w,z+d,y],[x,z+d,y]],h)}
+function box(x,z,w,d,t,h,y=0){let u=x+w,v=z+d,r=y+t,f=F>0&&A>0?z:v,s=B>0?u:x
+face([[x,f,y],[u,f,y],[u,f,r],[x,f,r]],h,.84);face([[s,z,y],[s,v,y],[s,v,r],[s,z,r]],h,.67);slab(x,z,w,d,h,r)}
+function line(x,z,u,v,w,h,y=.06){let d=Math.hypot(u-x,v-z),i=(v-z)*w/d/2,j=(x-u)*w/d/2;face([[x+i,z+j,y],[u+i,v+j,y],[u-i,v-j,y],[x-i,z-j,y]],h)}
+function shade(x,z,w,d,t){face([[x,z,.11],[x+w,z,.11],[x+w+t,z+t*.6,.11],[x+w+t,z+d+t*.6,.11],[x+t,z+d+t*.6,.11],[x,z+d,.11]],'909d85')}
+function tree(x,z,s=1){shade(x-s,z-s,s*2,s*2,s*1.4);box(x-.14,z-.14,.28,.28,2.6*s,'795d42')
+for(let q=0;q<3;q++){let cx=x+(rand()-.5)*s*1.5,cz=z+(rand()-.5)*s*1.5,r=(1+rand()*.65)*s,y=(2.2+rand()*1.5)*s,h=['618657','7f9f59','487557','95ad62'][Math.floor(rand()*4)]
+for(let i=0;i<7;i++){let f=j=>[cx+r*Math.cos(j*.898),cz+r*Math.sin(j*.898),y];face([f(i),f(i+1),[cx,cz,y+r*1.25]],h,.93+.19*Math.cos(i+2));face([f(i),f(i+1),[cx,cz,y-r]],h,.69)}}}
+const cream='f5eedb',glass='42646a',dark='344644',rust='dc7537'
+function scene(){seed=121
+for(let n=1;n<site.length-1;n++)face([[3,46],site[n],site[n+1]],'b9c99c')
+face([[3,46],site[9],site[0]],'b9c99c');face([[3,46],site[0],site[1]],'b9c99c')
+face([site[6],site[7],[64.96,49.14],[65.09,50.87]],'9eb685')
+site.forEach(([x,z],i)=>line(x,z,...site[(i+1)%10],.22,'546e4d'))
+slab(-32,-10,88,9.8,'909a98');for(let i=-31;i<55;i+=5)slab(i,-5.3,2.8,.15,cream,.04)
+slab(0,0,19.4,31,'d4d2c3');slab(20,0,29,28,'c4c6bc')
+for(let x of [25,39]){box(x,6,.65,4,5,cream);box(x-.6,7,1.8,1.5,2,'f5f3e7');box(x-.65,6.9,1.9,.15,.7,dark,1)}
+box(22,3,22,10,.3,'ffbf35',5);box(22,3,22,10,.8,'ce5348',5.3);box(27,18,16,7,3.6,'e6e5dc')
+shade(6.5,3,12,22,3);box(6.5,3,12,22,7,cream);box(6.3,2.8,12.5,22.5,.5,'bd5444',7)
+for(let j=0;j<3;j++){box(6.85+j*3.9,2.94,3.5,.1,2.8,glass);box(6.85+j*3.9,2.88,3.5,.2,2.25,glass,4.1)}
+for(let j=0;j<9;j++)box(6.44,4+j*2.35,.13,1.6,1.75,glass,4.35)
+box(6.4,1.3,12.3,1.8,.2,'508d80',3.4);for(let i=0;i<30;i++)box(6.5+i*.41,2.58,.06,.1,2.85,'73afa3',3.85)
+for(let x of [.1,6.25])box(x,0,.25,.35,2.2,'45887e')
+if(mode=='old')box(.35,0,5.9,.15,1.8,'5cb4a4')
+for(let i=0;i<7;i++)tree(34+i*4.4,48+i*.21,.68)
+for(let i=0;i<17;i++)tree(-44+i*2.7,72-i*.17,.65+rand()*.4)
+if(mode=='old'){for(let i=0;i<35;i++)tree(-42+rand()*65,37+rand()*29,.45+rand());return}
+slab(.3,0,4.5,51,'b7bdb7');slab(-44,36,49,33,'caccbe');slab(-13,36,18,27,'b7bdb7',.04)
+slab(4.8,0,1.5,56,'f1deb6',.07);slab(4.8,54.5,23,1.5,'f1deb6',.07);slab(6,57,22,2.2,'e2dac5')
+for(let i=0;i<4;i++){slab(8+i*5,55,1.6,3,cream,.08);tree(11+i*5,52,.8);tree(11+i*5,57,.45)}
+for(let i=0;i<9;i++)box(4.83,2+i*4,.14,.14,1,'ecab42')
+for(let z of [45,54,63])slab(-13,z,9,.13,cream,.08)
+van(-10,49);van(-11,57)
+warehouse();studios()
+if(route){for(let i=0;i<47;i+=2)slab(2.25,i,.48,1.35,'d56021',.15);line(2.5,46,-8,46,.45,'d56021',.15);face([[-10,46,.15],[-7.5,45,.15],[-7.5,47,.15]],'d56021')
+line(5.55,0,5.55,55.2,.45,'187c77',.15);line(5.55,55.2,25,55.2,.45,'187c77',.15);for(let i=0;i<4;i++)line(8.8+i*5,55.2,8.8+i*5,59,.4,'187c77',.16)}
+}
+function van(x,z){shade(x,z,5,2,.7);box(x,z,3.5,2,2.3,'fffdf0',.35);box(x+3.5,z,1.5,2,1.6,'faf8ee',.35);box(x+3.6,z-.04,1.45,2.08,.72,glass,1.12);for(let i of [.6,3.9])box(x+i,z-.08,.65,2.16,.7,'303b39')}
+
+function warehouse(){
+shade(-43,42,30,24,3);slab(-43,42,30,24,'e8e5d8',.14)
+let t=roof?6.5:1
+box(-43,42,.25,24,t,dark);box(-43,65.7,30,.3,t,dark);box(-43,42,30,.3,t,dark)
+for(let [z,d] of [[42,4],[51,4],[60,6]])box(-13.3,z,.3,d,t,dark)
+for(let z of [46,55]){for(let u of [z-.25,z+5])box(-13.4,u,.55,.28,t,rust);if(roof){box(-13.3,z,.3,5,2,rust,4.5);box(-13,z,2,5,.16,rust,4.4)}}
+if(roof){for(let i=0;i<6;i++)box(-41+i*4.7,41.91,3.8,.13,1.35,'86afaf',4)
+for(let i=0;i<2;i++){let z=41.6+i*12.4,y=i?8.7:6.6,u=i?6.6:8.7
+face([[-43.4,z,y],[-12.6,z,y],[-12.6,z+12.4,u],[-43.4,z+12.4,u]],i?'607373':'466061')
+for(let x=-43;x<-13;x+=1.15)face([[x,z,y+.02],[x+.075,z,y+.02],[x+.075,z+12.4,u+.02],[x,z+12.4,u+.02]],'859594')
+for(let x of [-39,-29,-19])face([[x,z+2,y+(u-y)*2/12.4+.03],[x+1.6,z+2,y+(u-y)*2/12.4+.03],[x+1.6,z+10,y+(u-y)*10/12.4+.03],[x,z+10,y+(u-y)*10/12.4+.03]],'bfd9d8')}
+for(let x of [-43,-13])face([[x,41.6,6.5],[x,54,8.7],[x,66.4,6.5]],dark)
+}else{
+for(let i=0;i<4;i++){box(-24+i*2.3,43,1.5,6,2.2,'bf8f53');for(let j=0;j<5;j++)box(-24+i*2.3,43+j*1.2,1.5,.1,.12,dark,2.2)}
+for(let x of [-39,-32,-23])for(let z of [54,60]){box(x,z,5,2.4,1,'b78250');box(x,z,5,2.4,.1,'eed5a9',1)}
+box(-40,45,6,3,1.3,'558a86');box(-38,44.8,.5,3.5,.45,dark,1.3);box(-31,45,5,2,1.5,dark);box(-31,45,5,.6,.24,'91c6cf',1.5)
+box(-17,62.3,.2,3.7,1,dark);box(-17,61,4,.2,1,dark)
+}}
+function studios(){
+shade(7,59,20,7,1.5);slab(7,59,20,7,'f6dfbd',.14)
+for(let i=0;i<4;i++){let x=7+i*5,t=roof?3.3:.94
+box(x,59,.16,7,t,cream);box(x,65.8,5,.2,t,cream);box(x+1.35,59,3.65,.2,t,cream)
+if(roof){box(x+.2,59,1.15,.15,2.6,'a7663c');box(x+1.9,58.95,2.5,.15,1.7,glass,.8);box(x+3.1,58.89,.08,.2,1.7,cream,.8);box(x-.1,58.6,5.2,7.7,.34,'518779',3.3);box(x,57.4,5,1.6,.18,'ba8756',2.95);box(x,57.4,.15,.15,3,'98623a');for(let j=0;j<6;j++)box(x+j*.84,58.6,.06,7.7,.06,'81a998',3.64)}
+else{box(x+2.5,63,2,2.4,.55,'fffaf3');box(x+2.5,63,2,1.4,.1,'81b3a9',.55);box(x+.6,65,.65,.55,.55,cream);box(x+.17,63,1.9,2.8,.22,'a5bec1');box(x+2,63,.13,3,1,cream);box(x,63,1,.13,1,cream);box(x+4.2,59.4,.7,2.8,1,"b08359");box(x+4.27,60,.55,.75,.1,glass,1);box(x+2.7,64.9,1.6,.4,.14,cream,.56)}}
+box(26.84,59,.16,7,roof?3.3:1,cream)}
+function draw(){
+D=Math.min(pointers.size?1:2,2100/c.clientWidth);W=c.width=Math.round(c.clientWidth*D);H=c.height=Math.round(c.clientHeight*D)
+A=Math.cos(a);B=Math.sin(a);E=Math.sin(e);F=Math.cos(e);S=Math.min(W/132,(H-152*D)/93)*zoom*(choice==2?1.08:1)
+pix=ctx.createImageData(W,H);buf=new Uint32Array(pix.data.buffer);depth=new Float32Array(W*H);depth.fill(-1e6);scene();ctx.putImageData(pix,0,0);hits=[]
+ctx.scale(D,D)
+function label(x,z,y,str,id,col='#1c3c33',offset=15){let [u,v]=pt(x,z,y);u/=D;v/=D;let l=c.clientWidth,m=c.clientHeight;if(u<0||u>l||v<0||v>m)return
+ctx.font='bold '+(l<550?10:12)+'px Arial';let w=ctx.measureText(str).width+16,b=Math.min(l-w-4,Math.max(4,u-w/2)),t=v-offset-23
+while(hits.some(([i,j,k])=>i<b+w+2&&b<i+k+2&&Math.abs(j-t)<25))t-=25
+if(t<53||t>m-105)return
+ctx.fillStyle=ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(b+w/2,t+20);ctx.stroke();ctx.beginPath();ctx.arc(u,v,3,0,7);ctx.fill();ctx.beginPath();ctx.roundRect(b,t,w,22,6);ctx.fill();ctx.fillStyle='white';ctx.fillText(str,b+8,t+15);hits.push([b,t,w,id])}
+if(labels){
+label(12,10,7.6,'Bahay',1,'#a54134');label(33,7,6,'Fuel Gold',1,'#666860',4)
+if(mode!='old'){if(roof||choice!=2)label(-28,54,8.7,'Production',2,'#a84c1b')
+else{label(-19,46,2,'Storage',2);label(-37,46,2,'Cutting',2);label(-28,46,2,'Print',2);label(-34,59,1,'Assembly',2);label(-21,59,1,'Packing',2);label(-15,64,1,'WC',2)}
+if(choice==4&&!roof){label(8,64,1,"CR",4);label(15.5,64,1,"Bed",4);label(21.5,61,1,"Kitchen",4)}else label(17,63,4,'4 studios',4,'#236b5c');label(-5,50,1,'Loading',3,'#536563',3)}
+else label(-18,48,1,'Vacant lot',0)
+if(c.clientWidth>550||mode=='topview')label(4,-8,0,mode=='topview'?'19.44 m frontage':'Jose Abad Santos Ave',1,'#5c6862',0)
+if(mode=='topview'||choice==5)label(39,44,0,'4397',5)}
+if(route&&mode!='old')$('tip').innerHTML='<strong style="color:#a94212;background:white;padding:4px">Orange · Delivery</strong> <strong style="color:#196658;background:white;padding:4px">Teal · Lakad</strong>'
+else $('tip').textContent='Drag to orbit · Scroll or pinch to zoom · Tap a label'
+for(let k of ['home','old','topview','street','roof','route','labels'])$(k).classList.toggle('on',k===mode||({roof,route,labels})[k]===true)
+}
+function info(n){choice=n;let r=data[n];$('title').textContent=r[3];$('desc').textContent=r[4];$('tag').textContent=r[5];$('choices').innerHTML=data.map(([s,q,h],j)=>'<button class="'+(j==n?'on':'')+'" onclick="focusOn('+j+')"><i style="background:'+h+'"></i>'+s+'<span>'+q+'</span></button>').join('')}
+function focusOn(n){if(!n)return view('home');mode='detail';info(n);[X,Z,zoom,a,e]=[[],[14,12,2,.38,.55],[-28,54,2.45,.46,1.04],[-3,42,1.53,.27,1.18],[17,61,4.3,.18,1.12],[39,44,2.35,0,1.55]][n];roof=n!=2&&n!=4;route=n==3;labels=true;draw()}
+function view(m){mode=m;X=4;Z=34;a=.48;e=.79;zoom=1;roof=labels=true;route=false;info(0)
+if(m=='topview'){a=0;e=Math.PI/2;X=9;Z=32;zoom=.93}
+if(m=='street'){X=17;Z=7;a=.23;e=.28;zoom=1.98;info(1)}
+if(m=='old'){$('title').textContent='Existing site';$('desc').textContent='Bahay at tindahan sa harap, Fuel Gold sa kanan, at vacant lot sa likod. Tantiya ang mga gusali at puno.'}
+draw()}
+for(let m of ['old','home','street','topview'])$(m).onclick=()=>view(m)
+$('reset').onclick=()=>view('home')
+$('roof').onclick=()=>{if(mode=='old')view('home');roof=!roof;draw()}
+$('route').onclick=()=>{if(mode=='old')view('home');route=!route;draw()}
+$('labels').onclick=()=>{labels=!labels;draw()}
+function scale(f){zoom=Math.max(.5,Math.min(7,zoom*f));draw()}
+$('minus').onclick=()=>scale(.82);$('plus').onclick=()=>scale(1.22)
+$('save').onclick=()=>{let el=document.createElement('a'),g=document.createElement('canvas');g.width=W;g.height=H;let t=g.getContext('2d');t.fillStyle='#e9ede5';t.fillRect(0,0,W,H);t.drawImage(c,0,0);t.fillStyle='#193e34';t.font='bold '+14*D+'px Arial';t.fillText('Gapan Works   /   Concept only',16*D,28*D);el.href=g.toDataURL();el.download='Gapan-'+mode+'.png';el.click()}
+c.onwheel=o=>{o.preventDefault();scale(Math.exp(-o.deltaY*.001))}
+let pointers=new Map(),moved,dist=()=>{let [[x,y],[u,v]]=pointers.values();return Math.hypot(x-u,y-v)}
+c.onpointerdown=o=>{c.setPointerCapture(o.pointerId);pointers.set(o.pointerId,[o.clientX,o.clientY]);moved=pointers.size>1?10:0}
+c.onpointermove=o=>{if(!pointers.has(o.pointerId))return;let [x,y]=pointers.get(o.pointerId),dx=o.clientX-x,dy=o.clientY-y,d=pointers.size==2?dist():0;pointers.set(o.pointerId,[o.clientX,o.clientY]);moved+=Math.abs(dx)+Math.abs(dy);if(d)return scale(dist()/d);if(o.shiftKey||o.buttons==2){X-=(dx*A+dy*B/E)*D/S;Z-=(dx*B-dy*A/E)*D/S}else{a+=dx*.009;e=Math.max(.13,Math.min(Math.PI/2,e+dy*.008))}draw()}
+c.oncontextmenu=o=>o.preventDefault();c.onpointercancel=o=>pointers.delete(o.pointerId)
+c.onpointerup=o=>{pointers.delete(o.pointerId);draw();if(moved<5)for(let [x,y,w,n] of hits)if(o.offsetX>=x&&o.offsetX<=x+w&&o.offsetY>=y&&o.offsetY<=y+22){focusOn(n);break}}
+window.onresize=draw;view('home')
+</script></html>
+
