@@ -23,13 +23,13 @@
 @media(max-width:800px){#stats{--unit:50%}}
 @media(max-width:510px){#stats{--unit:72%;--side:14%}#stats .arrow{width:28px;height:28px}#stats .window{mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}}
 
-#stats .cell{grid-template-columns:100%}#stats .label{pointer-events:none}#stats .vinyl{pointer-events:none}#template{max-width:100%;margin-bottom:8px}#adjust button{display:inline-flex;margin:6px 5px 6px 0}summary{cursor:pointer;color:#08794c;font-weight:700}#paper{margin-bottom:12px}@media(prefers-reduced-motion:reduce){#stats *{transition:none!important}}#design{background:#e0ffd7;color:#06482b;box-shadow:none}.designbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.designbox label{cursor:pointer;font-weight:600;padding:13px 18px}.designbox input{position:absolute;opacity:0;width:1px;height:1px}.designbox:focus-within label{outline:2px solid #a1cc65}#hint,#notice{line-height:1.45;color:#39584c}#paper canvas{box-shadow:0 2px 15px #16391f22}#adjust details{padding:12px 0}.intro{padding-right:12px}@media(max-width:720px){#design{display:flex;margin:10px 0 0}} .mapping{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}.mapping label{min-width:0}.mapping select{display:block;width:100%;margin-top:4px}#source,#blank{margin-bottom:12px;max-width:100%}#problem,#warn,#result{color:#992d24}#sheets select{max-width:100%}#import{background:#d9ff87;color:#12472b}#design,#import,#export{margin:6px 6px 0 0}.intro{background:linear-gradient(90deg,#005536 0%,#006545b0 55%,transparent 74%)}#design{display:inline-flex}#rows{max-height:680px}.intro button{margin-top:6px}#paper{margin-top:10px}@media(max-width:850px){.intro{max-width:76%}.intro button{margin:4px 2px!important}} </style>
+#stats .cell{grid-template-columns:100%}#stats .label{pointer-events:none}#stats .vinyl{pointer-events:none}#template{max-width:100%;margin-bottom:8px}#adjust button{display:inline-flex;margin:6px 5px 6px 0}summary{cursor:pointer;color:#08794c;font-weight:700}#paper{margin-bottom:12px}@media(prefers-reduced-motion:reduce){#stats *{transition:none!important}}#design{background:#e0ffd7;color:#06482b;box-shadow:none}.designbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.designbox label{cursor:pointer;font-weight:600;padding:13px 18px}.designbox input{position:absolute;opacity:0;width:1px;height:1px}.designbox:focus-within label{outline:2px solid #a1cc65}#hint,#notice{line-height:1.45;color:#39584c}#paper canvas{box-shadow:0 2px 15px #16391f22}#adjust details{padding:12px 0}.intro{padding-right:12px}@media(max-width:720px){#design{display:flex;margin:10px 0 0}} .mapping{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}.mapping label{min-width:0}.mapping select{display:block;width:100%;margin-top:4px}#source,#blank{margin-bottom:12px;max-width:100%}#problem,#warn,#result{color:#992d24}#sheets select{max-width:100%}#import{background:#d9ff87;color:#12472b}#design,#import,#export{margin:6px 6px 0 0}.intro{background:linear-gradient(90deg,#005536 0%,#006545b0 55%,transparent 74%)}#design{display:inline-flex}#rows{max-height:680px}.intro button{margin-top:6px}#paper{margin-top:10px}@media(max-width:850px){.intro{max-width:76%}.intro button{margin:4px 2px!important}} .found{color:#075939;background:#e4fae7;padding:12px;border-radius:9px}#mapper summary{font-weight:bold;padding:10px 0}#ws{max-width:100%}#previewRows table td{max-width:320px;white-space:normal}#previewRows table th{position:sticky;top:0}#source{width:100%}</style>
 <header><div class="wrap bar"><strong><i data-i="book"></i>ICOPE</strong><nav><button class="active" data-tab="0">Registry</button><button data-tab="1">Batches</button><button data-tab="2">Certificates</button></nav><button id="mode">Unlock</button><b class="avatar">IC</b></div></header>
 <main class="wrap">
-<section class="hero"><div class="art"><div class="disc"><div>ICOPE</div></div><div class="slot"></div></div><div class="intro"><small id="label">TRAINING MANAGEMENT</small><h1>Training registry</h1><p>Records stay in this browser. Export a backup before clearing data.</p><button id="add"><i data-i="plus"></i>New enrollment</button><button id="export"><i data-i="down"></i>Export CSV</button><button id="import">Import Excel</button><button id="design">Certificate design</button></div></section>
+<section class="hero"><div class="art"><div class="disc"><div>ICOPE</div></div><div class="slot"></div></div><div class="intro"><small id="label">TRAINING MANAGEMENT</small><h1>Training registry</h1><p>Records stay in this browser. Export a backup before clearing data.</p><button id="add"><i data-i="plus"></i>New enrollment</button><button id="export"><i data-i="down"></i>Export CSV</button><button id="import">Import files</button><button id="design">Certificate design</button></div></section>
 <div id="stats" aria-label="Enrollment summaries"></div><section class="panel"><div class="tools"><h2>Enrollment records</h2><span id="count"></span><button id="refresh" title="Refresh records" aria-label="Refresh records"><i data-i="refresh"></i></button></div>
 <div class="filters"><label class="search"><i data-i="search"></i><input id="query" placeholder="Search name, contact, batch or certificate no." aria-label="Search records"></label><select id="year" aria-label="Year"></select><select id="batch" aria-label="Batch"></select><button id="more"><i data-i="filter"></i>Filters</button></div>
-<div class="filters" id="extra" hidden><input type="date" id="date" aria-label="Training on date"><select id="pay" aria-label="Payment"><option value="">All payments</option><option>Paid</option><option>Partial</option><option>Unpaid</option><option>Unknown</option></select><select id="cert" aria-label="Certificate status"><option value="">All certificates</option><option>Pending</option><option>Issued</option><option>Revoked</option></select><button id="clear">Clear all</button></div>
+<div class="filters" id="extra" hidden><input type="date" id="date" aria-label="Training on date"><select id="pay" aria-label="Payment"><option value="">All payments</option><option>Paid</option><option>Partial</option><option>Unpaid</option><option>Unknown</option></select><select id="cert" aria-label="Certificate status"><option value="">All certificates</option><option>Pending</option><option>Issued</option><option>Revoked</option><option>Unknown</option></select><button id="clear">Clear all</button></div>
 <div id="rows"></div></section><footer>ICOPE Incorporated &nbsp; / &nbsp; Encrypted local records · This browser only</footer></main>
 <dialog><div class="tools"><h2 id="title"></h2><button id="close" aria-label="Close">✕</button></div><div id="body"></div></dialog><script>/*!
 
@@ -144,14 +144,14 @@ const paths={book:'M2 5 Q7 3 12 7 Q17 3 22 5 V19 Q17 17 12 21 Q7 17 2 19Z M12 7V
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
 all('[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i))
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const base={name:'',contact:'',email:'',batch:'',start:'',end:'',course:'Travel & Tour Agency — Business Operations and Management Course',hours:'21',training:'Enrolled',payment:'Unpaid',reference:'',status:'Pending',code:'',issued:'',trainer:'',president:'',facility:'',notes:''}
+const base={name:'',contact:'',email:'',batch:'',start:'',end:'',course:'Travel & Tour Agency — Business Operations and Management Course',hours:'21',training:'Enrolled',payment:'Unpaid',reference:'',status:'Pending',code:'',issued:'',trainer:'',president:'',facility:'',notes:'',trainingType:'',manualSite:'',manualOnline:'',manualStatus:'',awardPlace:'',tracking:'',delivery:'',sourceStatus:''}
 
 let data=[],tab=0,list=[],loading=true,error='',busy=false
 const dialog=$('dialog'),keys=['year','batch','pay','cert','date','query'],val=k=>el(k).value
 const date=s=>new Date(s+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
 const pill=s=>'<span class="pill '+esc(s)+'">'+esc(s)+'</span>'
 function options(){
- for(let [k,title,fn] of [['year','All years',r=>r.start.slice(0,4)],['batch','All batches',r=>r.batch]]){
+ for(let [k,title,fn] of [['year','All years',r=>(r.start||r.end||r.code).slice(0,4).match(/^\d{4}$/)?.[0]||''],['batch','All batches',r=>r.batch]]){
  let prev=val(k),a=[...new Set(data.map(fn).filter(Boolean))].sort().reverse()
  el(k).innerHTML='<option value="">'+title+'</option>'+a.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')
  if(a.includes(prev))el(k).value=prev
@@ -221,9 +221,69 @@ function csvRows(s){
  if(quote)throw Error('Check CSV quotation marks.')
  return rows
 }
+
+async function readCSV(f){
+ let a=new Uint8Array(await f.arrayBuffer())
+ let encoding=a[0]===255&&a[1]===254?'utf-16le':a[0]===254&&a[1]===255?'utf-16be':a[1]===0?'utf-16le':'utf-8'
+ try{return new TextDecoder(encoding,{fatal:true}).decode(a)}catch{return new TextDecoder('windows-1252').decode(a)}
+}
+function certFields(lines){
+ const find=re=>lines.find(x=>re.test(norm(x)))||''
+ const num=find(/^no[0-9]|^no.*icope|^certificat(e|ion)(number|serialnumber|no)/)
+ const idx=lines.findIndex(x=>norm(x).includes('presentedto')),until=lines.findIndex(x=>norm(x).includes('forhaving'))
+ const name=idx>=0&&until>idx?([lines[idx].split(/presented\s*to/i)[1]||'',...lines.slice(idx+1,until)].join(' ').trim()):''
+ const code=num.replace(/^.*?(?:\bno\.?|certificate\s*(?:serial\s*)?number)\s*[#:.*-]*\s*/i,'').replace(/\s/g,'')
+ if(!name||!code||!/\d/.test(code))return null
+ const all=lines.join(' '),period=all.match(/\bfrom\s+([a-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?\s*[-–—]\s*(?:([a-z]+)\s+)?(\d{1,2}),?\s+(\d{4})/i)
+ const issued=all.match(/given\s+(?:this\s+)?(\d+)(?:st|nd|rd|th)?\s+(?:day\s+of\s+)?([a-z]+),?\s+(\d{4})/i)
+ const hours=all.match(/(\d+)\s*\)?\s*hours?\b/i)
+ let course=/travel\s*&\s*tour agency/i.test(all)?base.course:''
+ return [name,code,period?period[1]+' '+period[2]+', '+(period[3]||period[6]):'',period?(period[4]||period[1])+' '+period[5]+', '+period[6]:'',issued?issued[2]+' '+issued[1]+', '+issued[3]:'',course,hours?.[1]||'','Issued']
+}
+async function pdfBook(f){
+ const lib=await getEngine(),job=lib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false,useSystemFonts:true})
+ let certs=[['Full name','Certificate number','Training start','Training end','Issue date','Course title','Hours','Certificate status']],skipped=[],grid=[],cols
+ try{
+ const doc=await job.promise
+ for(let n=1;n<=doc.numPages;n++){
+ let p=await doc.getPage(n),lines=[]
+ for(const t of (await p.getTextContent()).items){
+ if(!t.str?.trim())continue
+ const x=t.transform[4],y=t.transform[5]
+ let l=lines.find(q=>Math.abs(q.y-y)<2.8)
+ if(!l){l={y,a:[]};lines.push(l)}
+ l.a.push({x,v:t.str.trim()})
+ }
+ lines.sort((a,b)=>b.y-a.y)
+ const joined=lines.map(l=>l.a.sort((a,b)=>a.x-b.x).map(c=>c.v).join(' '))
+ const rec=certFields(joined)
+ if(rec){certs.push(rec);continue}
+ let prior=grid.length
+ for(let i=0;i<lines.length;i++){
+ const l=lines[i],v=norm(joined[i])
+ if(v.includes('name')&&/certificate|serial|batch|training/.test(v)&&l.a.length>=2){
+ cols=l.a.map(c=>c.x);if(!grid.length)grid.push(l.a.map(c=>c.v));continue
+ }
+ if(!cols||l.a.length<2)continue
+ const r=cols.map(()=>'')
+ for(const c of l.a){let j=cols.reduce((best,x,k)=>Math.abs(x-c.x)<Math.abs(cols[best]-c.x)?k:best,0);r[j]=(r[j]+' '+c.v).trim()}
+ if(r.filter(Boolean).length>1)grid.push(r)
+ }
+ if(grid.length===prior)skipped.push(n)
+ }
+ }finally{await job.destroy()}
+ const out=[]
+ if(certs.length>1)out.push({name:'Certificates',read:async()=>certs})
+ if(grid.length>1)out.push({name:'PDF table',read:async()=>grid})
+ if(!out.length)throw Error('No readable certificate or table found. For scans, run OCR first or use the source Excel or CSV.')
+ for(const s of out)s.warning='Check PDF text and column alignment before importing.'+(skipped.length?' Unread pages: '+skipped.join(', '):'')
+ return out
+}
+
 async function book(f){
+ if(/\.pdf$/i.test(f.name))return pdfBook(f)
  if(f.size>15000000)throw Error('Choose a file under 15 MB.')
- if(/\.csv$/i.test(f.name))return [{name:'CSV',read:async()=>csvRows(await f.text())}]
+ if(/\.csv$/i.test(f.name))return [{name:'CSV',read:async()=>csvRows(await readCSV(f))}]
  if(!/\.xlsx$/i.test(f.name))throw Error('Save the workbook as .xlsx or .csv first.')
  let z=await JSZip.loadAsync(await f.arrayBuffer())
  async function xml(path){
@@ -272,7 +332,7 @@ function dateValue(s,offset){
  throw Error('Check date '+s)
 }
 function importPanel(){
- openPanel('Import Excel or CSV','<p>Choose an .xlsx or .csv file. Use one trainee per row. Keep certificate and contact numbers as text. Dates use YYYY-MM-DD or MM/DD/YYYY.</p><input id="source" type="file" accept=".xlsx,.csv"><button id="blank">Download column template</button><p id="problem"></p><section id="sheets"></section>')
+ openPanel('Import Excel, CSV or PDF','<p>Select a CSV, Excel (.xlsx) or text-based PDF. For scanned pages, use OCR first. Use Certificate design to import only the artwork.</p><input id="source" type="file" accept=".xlsx,.csv,.pdf"><button id="blank">Download column template</button><p id="problem"></p><section id="sheets"></section>')
  el('blank').onclick=()=>saveFile(new Blob([titles.join(',')+'\r\n'],{type:'text/csv'}),'ICOPE-columns.csv')
  el('source').onchange=async e=>{
  let f=e.target.files[0];if(!f)return
@@ -280,45 +340,53 @@ function importPanel(){
  try{
  const sheets=await book(f)
  holder.innerHTML='<label>Sheet <select id="ws">'+sheets.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+'</option>').join('')+'</select></label> <label>Header row <input id="headrow" type="number" min="1" style="width:90px"></label><div id="mapper"></div><div id="previewRows"></div>'
- const aliases=['trainee|traineename|participant|studentname|fullname|nameofparticipant|completename|nameoftrainee','phone|mobile|contactno|mobilephone|mobilenumber|contactnumber|cellphone','emailaddress','batchno|batchnumber|batchname','datefrom|trainingdate|trainingstartdate|startdate|dateoftraining','dateto|enddate|trainingenddate','seminar|trainingprogram|program|trainingcourse','duration|traininghours','completionstatus','paid|paymentstatus','receiptno|or','certstatus|certificationstatus','certno|certificateno|certificationno|certificationnumber|certnumber|certcode|certificatenumber','dateissued|issuancedate|certificatedate|dateofissue','speaker','ceo','accreditationno','remarks']
+ const aliases=['recipientname|recipient|nameofrecipient|trainee|traineename|participant|studentname|fullname|nameofparticipant|completename|nameoftrainee','phone|mobile|contactno|mobilephone|mobilenumber|contactnumber|cellphone','emailaddress','batchno|batchnumber|batchname','datestarted|datefrom|trainingdate|trainingstartdate|startdate|dateoftraining','dateended|dateto|enddate|trainingenddate','seminar|trainingprogram|program|trainingcourse','duration|traininghours','completionstatus','paid|paymentstatus','receiptno|or','certstatus|certificationstatus','certificateserialnumber|serialnumber|certificateserialno|certificateserial|certno|certificateno|certificationno|certificationnumber|certnumber|certcode|certificatenumber','dateissued|issuancedate|certificatedate|dateofissue','speaker','ceo','accreditationno','remarks|note','modality|modeoftraining','manualonsiteserialnumber','manualonlineserialnumber','manualstatus','awardplace','trackingno|trackingnumber','deliverystatus','sourcestatus']
  async function show(){
  problem.textContent='';el('mapper').innerHTML='';el('previewRows').innerHTML=''
  try{
  const sheet=sheets[+val('ws')],rows=await sheet.read()
- let header=rows.findIndex(r=>r.some(x=>['name','fullname',...aliases[0].split('|')].includes(norm(x))))
+ problem.textContent=sheet.warning||'';let header=rows.findIndex(r=>r.some(x=>['name','fullname',...aliases[0].split('|')].includes(norm(x))))
  el('headrow').value=header<0?1:header+1
  function map(){
  let idx=+val('headrow')-1,heads=Array.from(rows[idx]||[],x=>x||''),fields=Object.keys(base)
  el('previewRows').innerHTML=''
- el('mapper').innerHTML='<h3>Match columns</h3><div class="mapping">'+fields.map((k,i)=>{
+ const legacy=heads.some(x=>norm(x)==='recipientname')&&heads.some(x=>norm(x)==='certificateserialnumber')
+ const statuses=heads.map((x,i)=>norm(x)==='status'?i:-1).filter(i=>i>=0)
+ el('mapper').innerHTML=(legacy?'<p class="found">ICOPE certificate list detected · The first Status refers to the certificate, the second to the manual.</p>':'')+'<details '+(legacy?'':'open')+'><summary>Match columns</summary><div class="mapping">'+fields.map((k,i)=>{
  let j=heads.findIndex(x=>[k,norm(titles[i]),...aliases[i].split('|')].includes(norm(x)))
- return '<label>'+titles[i]+'<select data-map="'+k+'"><option value="-1">Skip</option>'+heads.map((x,l)=>'<option value="'+l+'" '+(j===l?'selected':'')+'>'+(l+1)+' · '+esc(x)+'</option>').join('')+'</select></label>'
- }).join('')+'</div><p>Certificate number implies Issued unless mapped otherwise. Missing payments stay Unknown. Incomplete records can be saved for review.</p>'
+ if(k==='manualStatus'&&j<0&&statuses.length>1)j=statuses[1]
+ return '<label>'+titles[i]+'<select data-map="'+k+'"><option value="-1">Not in file</option>'+heads.map((x,l)=>!x?'':'<option value="'+l+'" '+(j===l?'selected':'')+'>'+(l+1)+' · '+esc(x)+'</option>').join('')+'</select></label>'
+ }).join('')+'</div></details><p>Missing payment and certificate statuses stay Unknown. Awarded, received, mailed, picked up and in-transit certificates count as issued. Original values are kept.</p>'
  function update(){
  let map=Object.fromEntries(all('[data-map]').map(b=>[b.dataset.map,+b.value])),target=el('previewRows')
  if(map.name<0){target.textContent='Match the Full name column first.';return}
  let used=Object.values(map).filter(i=>i>=0)
  if(new Set(used).size!==used.length){target.textContent='Assign each column only once.';return}
- let seen=new Set(data.map(r=>norm(r.code)).filter(Boolean)),dups=new Set(data.map(r=>norm(r.name)+'|'+norm(r.batch)+'|'+r.start+'|'+norm(r.course))),pending=[],issues=[]
+ let seen=new Set(data.map(r=>norm(r.code)).filter(Boolean)),dups=new Set(data.map(r=>norm(r.name)+'|'+norm(r.batch)+'|'+r.start+'|'+norm(r.course))),pending=[],issues=[],warnings=[]
  rows.forEach((row,i)=>{
  if(i<=idx||!row.some(Boolean))return
  try{
  let d={...base,id:crypto.randomUUID()}
  for(let k of fields)d[k]=(row[map[k]]||'').trim()
- if(!d.name)throw Error('No name')
+ if(!d.name)throw Error('Missing name · '+(d.code||'No serial'))
  if(d.code&&seen.has(norm(d.code)))throw Error('Duplicate certificate '+d.code)
- for(let k of ['start','end','issued'])d[k]=dateValue(d[k],sheet.offset||0)
- if(d.end&&d.end<d.start)throw Error('Training dates reversed')
+ for(let k of ['start','end','issued']){
+ try{d[k]=dateValue(d[k],sheet.offset||0)}catch{d.notes=[d.notes,k+' (original): '+d[k]].filter(Boolean).join(' · ');d[k]='';warnings.push('Row '+(i+1)+' · Invalid '+k+' saved in notes')}
+ }
+ if(d.start&&d.end&&(d.end<d.start||Date.parse(d.end)-Date.parse(d.start)>31*86400000)){
+ warnings.push('Row '+(i+1)+' · Check '+d.start+' to '+d.end);d.notes=[d.notes,'Check training dates'].filter(Boolean).join(' · ')}
+ if(!d.course&&legacy&&/travel.*management/i.test(f.name))d.course=base.course
  let id=norm(d.name)+'|'+norm(d.batch)+'|'+d.start+'|'+norm(d.course)
  if(!d.code&&dups.has(id))throw Error('Possible duplicate '+d.name)
- d.status=({issued:'Issued',certified:'Issued',yes:'Issued',pending:'Pending',no:'Pending',revoked:'Revoked'})[norm(d.status)]||(!d.status?(d.code?'Issued':'Pending'):'')
- if(!d.status)throw Error('Check certificate status')
- d.training=({completed:'Completed',cancelled:'Cancelled',enrolled:'Enrolled'})[norm(d.training)]||(d.status==='Issued'?'Completed':'Enrolled')
+ d.sourceStatus=d.sourceStatus||d.status
+ d.status=({issued:'Issued',awarded:'Issued',received:'Issued',pickedup:'Issued',mailed:'Issued',intransitlbc:'Issued',inproduction:'Pending',certified:'Issued',yes:'Issued',pending:'Pending',no:'Pending',revoked:'Revoked'})[norm(d.status)]||'Unknown'
+ d.training=({completed:'Completed',cancelled:'Cancelled',enrolled:'Enrolled'})[norm(d.training)]||(d.status==='Issued'?'Completed':'Unknown')
  d.payment=({paid:'Paid',fullypaid:'Paid',yes:'Paid',unpaid:'Unpaid',no:'Unpaid',partial:'Partial',partiallypaid:'Partial',unknown:'Unknown'})[norm(d.payment)]||'Unknown'
  if(d.code)seen.add(norm(d.code));dups.add(id);pending.push(d)
  }catch(err){issues.push('Row '+(i+1)+' · '+err.message)}
  })
- target.innerHTML='<h3>'+pending.length+' ready · '+issues.length+' skipped</h3><div style="max-height:120px;overflow:auto;color:#922">'+issues.map(esc).join('<br>')+'</div><div style="overflow:auto;max-height:235px"><table><tr>'+titles.map(t=>'<th>'+t+'</th>').join('')+'</tr>'+pending.slice(0,30).map(d=>'<tr>'+fields.map(k=>'<td>'+esc(d[k])+'</td>').join('')+'</tr>').join('')+'</table></div><p>Preview shows up to 30 records. Check the mapped data before saving.</p><button id="commit" class="primary" '+(pending.length?'':'disabled')+'>Import '+pending.length+' records</button><p id="result"></p>'
+ const order=['name','code','trainingType','status','sourceStatus','start','end','manualSite','manualOnline','manualStatus',...fields.filter(k=>!['name','code','trainingType','status','sourceStatus','start','end','manualSite','manualOnline','manualStatus'].includes(k))]
+ target.innerHTML='<h3>'+pending.length+' ready · '+issues.length+' skipped</h3><p>'+warnings.length+' date checks · '+pending.filter(d=>d.status==='Unknown').length+' unconfirmed certificate statuses</p><div style="max-height:120px;overflow:auto;color:#922">'+[...issues,...warnings].map(esc).join('<br>')+'</div><div style="overflow:auto;max-height:235px"><table><tr>'+order.map(k=>'<th>'+titles[fields.indexOf(k)]+'</th>').join('')+'</tr>'+pending.slice(0,30).map(d=>'<tr>'+order.map(k=>'<td>'+esc(d[k])+'</td>').join('')+'</tr>').join('')+'</table></div><p>Preview shows up to 30 records. Check the mapped data before saving.</p><button id="commit" class="primary" '+(pending.length?'':'disabled')+'>Import '+pending.length+' records</button><p id="result"></p>'
  el('commit').onclick=async e=>{let b=e.currentTarget;b.disabled=true;try{let next=[...pending,...data];await persist(next);data=next;options();navigate(0);dialog.close();el('body').replaceChildren()}catch(err){el('result').textContent=err.message;b.disabled=false}}
  }
  all('[data-map]').forEach(b=>b.onchange=update);update()
@@ -330,7 +398,7 @@ function importPanel(){
  }catch(err){problem.textContent=err.message}
  }
 }
-function ready(r){return r.status==='Issued'&&r.training==='Completed'&&r.code&&r.course&&r.hours&&r.start&&r.end&&r.issued&&r.issued>=r.end}
+function ready(r){return r.status==='Issued'&&r.training==='Completed'&&r.code&&r.course&&r.hours&&r.start&&r.end&&r.issued&&r.issued>=r.end&&r.end>=r.start}
 function reset(){keys.forEach(k=>el(k).value='');render()}
 function navigate(n){tab=n;reset()}
 function render(){
@@ -340,14 +408,14 @@ function render(){
  $('.panel h2').textContent=['Enrollment records','Training batches','Certificate records'][tab]
  el('stats').innerHTML=discs();wireDiscs()
  const [y,b,p,c,d,q]=keys.map(val)
- list=data.filter(r=>(!y||r.start.startsWith(y))&&(!b||r.batch===b)&&(!p||(p==='Outstanding'?['Unpaid','Partial'].includes(r.payment):r.payment===p))&&(!c||r.status===c)&&(!d||r.start<=d&&r.end>=d)&&Object.values(r).join(' ').toLowerCase().replace(/\s/g,'').includes(q.toLowerCase().replace(/\s/g,'')))
+ list=data.filter(r=>(!y||(r.start||r.end||r.code).startsWith(y))&&(!b||r.batch===b)&&(!p||(p==='Outstanding'?['Unpaid','Partial'].includes(r.payment):r.payment===p))&&(!c||r.status===c)&&(!d||r.start<=d&&r.end>=d)&&Object.values(r).join(' ').toLowerCase().replace(/\s/g,'').includes(q.toLowerCase().replace(/\s/g,'')))
  el('export').disabled=!list.length
  let groups=Object.values(Object.groupBy(list,r=>JSON.stringify([r.batch,r.start,r.end,r.course])))
  el('count').textContent=tab===1?groups.length:list.length
  let heads=tab===1?['Batch','Course','Training dates','Enrolled','Issued','']:['Trainee','Batch','Training dates','Payment','Certificate','']
- const range=r=>[r.start,r.end].filter(Boolean).map(date).join(' – ')||'Not recorded'
+ const range=r=>r.start&&r.end?date(r.start)+' – '+date(r.end):r.start?'Start '+date(r.start):r.end?'End '+date(r.end):'Not recorded'
  let rows=tab===1?groups.map((g,i)=>'<tr><td>'+esc(g[0].batch)+'</td><td class="course">'+esc(g[0].course)+'</td><td>'+range(g[0])+'</td><td>'+g.length+'</td><td>'+g.filter(x=>x.status==='Issued').length+'</td><td><button data-g="'+i+'">View →</button></td></tr>'):list.map((r,i)=>'<tr><td><button class="person" data-edit="'+i+'"><span>'+esc(r.name.split(/\s+/).map(x=>x[0]).slice(0,2).join(''))+'</span><div>'+esc(r.name)+'<sub>'+esc(r.contact||r.email||r.training)+'</sub></div></button></td><td>'+esc(r.batch)+'</td><td>'+range(r)+'</td><td>'+pill(r.payment)+'</td><td>'+pill(r.status)+'<sub>'+esc(r.code)+'</sub></td><td><button data-view="'+i+'">'+(ready(r)?'View PDF':'Review')+' →</button></td></tr>')
- el('rows').innerHTML=list.length?'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>':'<center>'+icon('book')+'<h3>'+(loading?'Loading records…':error|| (data.length?'No matching records':'Your registry is ready'))+'</h3>'+(!loading&&!error?(data.length?'<button id="empty">Clear filters</button>':'Add your first trainee or <button id="empty">Import Excel or CSV</button>'):'')+'</center>'
+ el('rows').innerHTML=list.length?'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>':'<center>'+icon('book')+'<h3>'+(loading?'Loading records…':error|| (data.length?'No matching records':'Your registry is ready'))+'</h3>'+(!loading&&!error?(data.length?'<button id="empty">Clear filters</button>':'Add your first trainee or <button id="empty">Import Excel, CSV or PDF</button>'):'')+'</center>'
  if(el('empty'))el('empty').onclick=data.length?reset:()=>el('import').click()
  all('[data-g]').forEach((b,i)=>b.onclick=()=>{tab=0;el('batch').value=groups[i][0].batch;el('date').value=groups[i][0].start;el('extra').hidden=false;render()})
  all('[data-edit]').forEach((b,i)=>b.onclick=()=>edit(list[i]))
@@ -367,20 +435,20 @@ load()
 function openPanel(title,html){
  el('title').textContent=title;el('body').innerHTML=html;if(!dialog.open)dialog.showModal();dialog.scrollTop=0
 }
-const titles=['Full name','Contact number','Email address','Batch code','Training start','Training end','Course title','Hours','Training status','Payment status','Payment reference','Certificate status','Certificate number','Issue date','Resource person','President / CEO','Accreditation code','Internal notes']
-const choices={status:['Pending','Issued','Revoked'],training:['Enrolled','Completed','Cancelled'],payment:['Unknown','Unpaid','Partial','Paid']}
+const titles=['Full name','Contact number','Email address','Batch code','Training start','Training end','Course title','Hours','Training status','Payment status','Payment reference','Certificate status','Certificate number','Issue date','Resource person','President / CEO','Accreditation code','Internal notes','Training type','Manual on-site serial #','Manual online serial #','Manual status','Place awarded','Tracking no. - Online','Delivery status','Original certificate status']
+const choices={status:['Pending','Issued','Revoked','Unknown'],training:['Enrolled','Completed','Cancelled','Unknown'],payment:['Unknown','Unpaid','Partial','Paid']}
 function edit(r){
  let fields=Object.keys(base).map((k,i)=>{
  let type=['start','end','issued'].includes(k)?'date':k==='email'?'email':k==='hours'?'number':'text'
- let req=['name','batch','course','hours','start','end'].includes(k)
- return (i===0?'<h3>Trainee details</h3>':i===3?'<h3>Training & payment</h3>':i===11?'<h3>Certificate details</h3>':'')+'<label class="'+(['course','name','notes'].includes(k)?'wide':'')+'">'+titles[i]+(req?' *':'')+(choices[k]?'<select name="'+k+'">'+choices[k].map(v=>'<option '+(v===r[k]?'selected':'')+'>'+v+'</option>').join('')+'</select>':'<input maxlength="240" type="'+type+'" min="1" name="'+k+'" value="'+esc(r[k])+'" '+(req?'required':'')+'>')+'</label>'
+ let req=k==='name'||(!r.id&&['batch','course','hours','start','end'].includes(k))
+ return (i===0?'<h3>Trainee details</h3>':i===3?'<h3>Training & payment</h3>':i===18?'<h3>Training, manuals & delivery</h3>':i===11?'<h3>Certificate details</h3>':'')+'<label class="'+(['course','name','notes'].includes(k)?'wide':'')+'">'+titles[i]+(req?' *':'')+(choices[k]?'<select name="'+k+'">'+choices[k].map(v=>'<option '+(v===r[k]?'selected':'')+'>'+v+'</option>').join('')+'</select>':'<input maxlength="240" type="'+type+'" min="1" name="'+k+'" value="'+esc(r[k])+'" '+(req?'required':'')+'>')+'</label>'
  }).join('')
  openPanel((r.id?'Edit enrollment':'New enrollment'),'<form autocomplete="off"><div class="wide">Saved in this browser only. Verify all certificate details.</div>'+fields+'<div class="wide" id="msg"></div><div class="actions"><button type="button" id="draft">Preview draft</button><button class="primary">Save record</button></div></form>')
  let f=$('form'),get=()=>({...r,...Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,x.trim()]))})
- el('draft').onclick=()=>{if(f.reportValidity())preview(get(),true)}
+ el('draft').onclick=()=>{if(f.reportValidity()){let v=get();if(!v.start||!v.end||!v.course||!v.hours||v.end<v.start){el('msg').textContent='Add course, hours and valid training dates to preview.';return}preview(v,true)}}
  f.onsubmit=async e=>{
  e.preventDefault();let d=get(),msg=el('msg')
- if(!d.name||!d.batch||!d.course||d.end<d.start||d.status==='Issued'&&(!d.code||!d.issued||d.issued<d.end||d.training!=='Completed')){msg.textContent='Check fields and dates. Issuing requires completed training, a certificate number and an issue date on or after training ends.';return}
+ if(!d.name||d.end&&d.start&&d.end<d.start||d.status==='Issued'&&r.status!=='Issued'&&!ready(d)){msg.textContent='Check fields and dates. Issuing requires completed training, a certificate number and an issue date on or after training ends.';return}
  if(busy)return
  busy=true;msg.textContent='Saving…'
  try{
@@ -389,7 +457,7 @@ function edit(r){
  d.id=d.id||crypto.randomUUID()
  
  }
- let next=[d,...data.filter(x=>x.id!==d.id)];await persist(next);data=next;options();navigate(0);dialog.close();if(d.status==='Issued')preview(d)
+ let next=[d,...data.filter(x=>x.id!==d.id)];await persist(next);data=next;options();navigate(0);dialog.close();if(ready(d))preview(d)
  }catch(e){msg.textContent=e.message}finally{busy=false}
  }
 }
